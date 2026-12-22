@@ -13,19 +13,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - name: Promote landing-ia to index
-        run: cp landing-ia.html dist/index.html
+      # Publica somente o que está nesta lista (allowlist).
+      # Qualquer outro arquivo do repositório (app React antigo, mockups do LogicBi,
+      # landing-v2.html) fica fora do site, mesmo que continue no repositório.
+      # Para voltar ao site antigo de BI: trocar landing-ia.html por landing-v2.html
+      # e incluir public/mockup_*.html na lista.
+      - name: Montar site publicado (allowlist)
+        run: |
+          mkdir -p dist
+          cp landing-ia.html dist/index.html
+          cp public/favicon.svg dist/favicon.svg
+          cp public/CNAME dist/CNAME
+          touch dist/.nojekyll
+          echo "Arquivos publicados:" && ls -la dist
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
