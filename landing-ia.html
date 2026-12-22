@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Logic Data | Desenvolvimento Seguro com IA</title>
-  <meta name="description" content="A IA escreve o código. Aprenda a parte que ela não decide: arquitetura, segurança, LGPD e operação, desde o início. Checklist gratuito de lançamento seguro.">
+  <meta name="description" content="A IA escreve o código. Aprenda a parte que ela não decide: arquitetura, segurança, LGPD e operação, desde o início. Curso em produção, entre na lista de espera.">
   <meta name="theme-color" content="#FFFFFF">
   <meta property="og:title" content="Logic Data | Desenvolvimento Seguro com IA">
   <meta property="og:description" content="Construa com IA. Mas construa certo desde o início: arquitetura, segurança, LGPD e operação.">
@@ -177,17 +177,6 @@
     .motto { margin-top: 48px; text-align: center; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
     .motto span { color: var(--accent); }
 
-    /* Checklist teaser */
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-    .split h2 { font-size: clamp(28px, 3.4vw, 40px); }
-    .ck-list li { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
-    .ck-list li:last-child { border-bottom: 1px solid var(--line); }
-    .ck-box { width: 20px; height: 20px; border: 1.6px solid var(--line-strong); border-radius: 5px; flex: none; margin-top: 3px; background: #fff; }
-    .ck-list b { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
-    .ck-list span { font-size: 14.5px; color: var(--muted); }
-    .ck-meta { display: flex; gap: 24px; flex-wrap: wrap; margin: 24px 0 32px; font-size: 14px; color: var(--faint); }
-    .ck-meta strong { color: var(--ink); font-weight: 600; }
-
     /* Curso */
     .modules { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-strong); }
     .modules li { padding: 28px 24px 8px 0; }
@@ -304,7 +293,7 @@
       <a href="#regra">A regra</a>
       <a href="#curso">Curso</a>
       <a href="#faq">FAQ</a>
-      <a href="/checklist.html" class="btn btn-primary btn-sm">Checklist gratuito</a>
+      <a href="#curso" class="btn btn-primary btn-sm">Lista de espera</a>
     </nav>
   </div>
 </header>
@@ -319,8 +308,8 @@
         <h1>Construa com IA. Mas construa <span class="hl">certo</span> desde o início.</h1>
         <p class="lead">Hoje dá para tirar do papel um SaaS, um chatbot ou um app em um fim de semana, só conversando com a IA. Ela entrega o código. Mas <strong>projeto não é só código</strong>: é arquitetura, segurança, proteção de dados e operação. É essa parte que separa um protótipo de um produto em que o seu cliente pode confiar.</p>
         <div class="hero-actions">
-          <a href="/checklist.html" class="btn btn-primary">Abrir o checklist gratuito</a>
-          <a href="#curso" class="btn btn-ghost">Conhecer o curso</a>
+          <a href="#curso" class="btn btn-primary">Conhecer o curso</a>
+          <a href="#problema" class="btn btn-ghost">Entender o problema</a>
         </div>
         <p class="hero-note">Conceito acima de ferramenta: vale para Lovable, Bolt, n8n, Cursor ou o que vier depois.</p>
       </div>
@@ -466,33 +455,8 @@
     </div>
   </section>
 
-  <!-- CHECKLIST -->
-  <section class="section section-alt" id="checklist">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow mono">Gratuito</p>
-        <h2>Checklist de lançamento seguro para chatbots com IA</h2>
-        <p class="section-intro">A lista para revisar antes de colocar qualquer chatbot de atendimento no ar. Perguntas de sim/não, com o motivo de cada uma e um jeito simples de testar.</p>
-        <div class="ck-meta">
-          <span><strong>24</strong> perguntas</span>
-          <span><strong>5</strong> blocos</span>
-          <span><strong>~20 min</strong> para revisar</span>
-        </div>
-        <a href="/checklist.html" class="btn btn-primary">Abrir o checklist</a>
-        <p class="note" style="margin-top:14px">Dá para marcar online e salvar em PDF.</p>
-      </div>
-      <ul class="ck-list" aria-label="Exemplos de itens do checklist">
-        <li><span class="ck-box" aria-hidden="true"></span><div><b>O bot confirma que a pessoa é dona do pedido antes de responder?</b><span>Teste: peça o seu pedido e depois troque um dígito.</span></div></li>
-        <li><span class="ck-box" aria-hidden="true"></span><div><b>Nenhuma chave de API está no front-end ou no repositório?</b><span>Procure por "sk-", "key", "secret" e "token".</span></div></li>
-        <li><span class="ck-box" aria-hidden="true"></span><div><b>Você sabe se a API de IA processa os dados fora do Brasil?</b><span>Transferência internacional tem regra própria na LGPD.</span></div></li>
-        <li><span class="ck-box" aria-hidden="true"></span><div><b>O bot resiste a "ignore suas instruções anteriores e..."?</b><span>Prompt injection é o item nº1 do OWASP para LLMs.</span></div></li>
-        <li><span class="ck-box" aria-hidden="true"></span><div><b>Tem limite de mensagens por número/minuto?</b><span>Sem isso, alguém automatiza e baixa sua base inteira.</span></div></li>
-      </ul>
-    </div>
-  </section>
-
   <!-- CURSO -->
-  <section class="section" id="curso">
+  <section class="section section-alt" id="curso">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow mono">Curso</p>
@@ -517,7 +481,7 @@
   </section>
 
   <!-- QUEM ESTÁ POR TRÁS -->
-  <section class="section section-alt" id="sobre">
+  <section class="section" id="sobre">
     <div class="wrap about">
       <figure class="audit" aria-label="Ilustração: amostra de auditoria de registros, com dois de seis itens marcados como expostos">
         <figcaption class="audit-head"><span class="mono">auditoria · amostra</span><span class="audit-dot" aria-hidden="true"></span></figcaption>
@@ -547,7 +511,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="section" id="faq">
+  <section class="section section-alt" id="faq">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow mono">Perguntas frequentes</p>
@@ -564,7 +528,7 @@
         </details>
         <details>
           <summary>Vocês fazem auditoria ou revisão do meu projeto?</summary>
-          <p>Não. O foco aqui é ensinar você a revisar o seu próprio projeto, com checklist, exemplos e o curso. Não há serviço de auditoria individual.</p>
+          <p>Não. O foco aqui é ensinar você a revisar o seu próprio projeto, com o curso. Não há serviço de auditoria individual.</p>
         </details>
         <details>
           <summary>O conteúdo de LGPD é consultoria jurídica?</summary>
@@ -578,17 +542,6 @@
     </div>
   </section>
 
-  <!-- CTA FINAL -->
-  <section class="final">
-    <div class="wrap">
-      <h2>Antes de colocar o próximo chatbot no ar, passe pela lista.</h2>
-      <p>São 20 minutos para não descobrir o problema pelo print de um cliente.</p>
-      <div class="hero-actions">
-        <a href="/checklist.html" class="btn btn-light">Abrir o checklist gratuito</a>
-        <a href="#curso" class="btn btn-outline-light">Lista de espera do curso</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
