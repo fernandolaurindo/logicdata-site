@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logic Data | Desenvolvimento Seguro com IA</title>
+  <meta name="description" content="A IA escreve o código. Aprenda a parte que ela não decide: arquitetura, segurança, LGPD e operação, desde o início. Checklist gratuito de lançamento seguro.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:title" content="Logic Data | Desenvolvimento Seguro com IA">
+  <meta property="og:description" content="Construa com IA. Mas construa certo desde o início: arquitetura, segurança, LGPD e operação.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://logicdata.com.br/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Logic Data · Desenvolvimento Seguro com IA
+       Mesmo sistema visual da landing anterior: grafite + branco + azul petróleo. */
+    :root {
+      --bg: #FFFFFF; --bg-alt: #F5F6F8;
+      --line: #E5E7EB; --line-strong: #D1D5DB;
+      --ink: #111827; --ink-2: #374151; --muted: #4B5563; --faint: #6B7280;
+      --accent: #0B5563; --accent-hover: #08434E; --accent-soft: #E7F0F1;
+      --ok: #15803D; --warn: #B45309; --bad: #B91C1C; --bad-soft: #FEF2F2;
+      --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --wrap: 1160px; --header-h: 68px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.6; color: var(--ink-2); background: var(--bg); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+    h1, h2, h3 { color: var(--ink); margin: 0; letter-spacing: -0.022em; line-height: 1.15; font-weight: 600; }
+    p { margin: 0 0 1em; } p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    .mono { font-family: var(--mono); font-feature-settings: "zero" 1; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 100; }
+    .skip:focus { left: 8px; color: #fff; }
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+    /* Botões */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 500 15.5px/1 var(--font); padding: 14px 20px; border-radius: 8px; border: 1px solid transparent; text-decoration: none; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+    .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-light { background: #fff; color: var(--ink); }
+    .btn-light:hover { background: #E5E7EB; color: var(--ink); }
+    .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+    .btn-outline-light:hover { border-color: #fff; color: #fff; }
+    .btn-sm { padding: 10px 14px; font-size: 14.5px; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(160%) blur(8px); -webkit-backdrop-filter: saturate(160%) blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+    .site-header.scrolled { border-bottom-color: var(--line); }
+    .header-row { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand:hover { color: var(--ink); }
+    .brand-mark { width: 26px; height: 26px; color: var(--ink); flex: none; }
+    .brand-name { font-weight: 650; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-tag { font-size: 11.5px; color: var(--faint); border-left: 1px solid var(--line-strong); padding-left: 10px; letter-spacing: .02em; }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav a:not(.btn) { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+    .nav a:not(.btn):hover { color: var(--ink); }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); background: #fff; border-radius: 8px; cursor: pointer; padding: 0; position: relative; }
+    .menu-toggle span { position: absolute; left: 11px; right: 11px; height: 1.6px; background: var(--ink); transition: transform .2s ease, top .2s ease; }
+    .menu-toggle span:first-child { top: 16px; }
+    .menu-toggle span:last-child { top: 24px; }
+    .menu-toggle[aria-expanded="true"] span:first-child { top: 20px; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:last-child { top: 20px; transform: rotate(-45deg); }
+
+    /* Seções */
+    .section { padding: 104px 0; }
+    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { max-width: 700px; margin-bottom: 56px; }
+    .section-head h2 { font-size: clamp(28px, 3.4vw, 40px); }
+    .section-intro { margin-top: 16px; color: var(--muted); font-size: 18px; }
+    .eyebrow { font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; font-weight: 500; }
+    .note { font-size: 13px; color: var(--faint); }
+
+    /* Hero */
+    .hero { padding: 72px 0 96px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+    .hero h1 { font-size: clamp(36px, 4.6vw, 56px); letter-spacing: -0.032em; line-height: 1.05; }
+    .lead { font-size: 19px; color: var(--muted); margin-top: 24px; max-width: 560px; }
+    .lead strong { color: var(--ink); font-weight: 500; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .hero-note { font-size: 13px; color: var(--faint); margin-top: 18px; }
+
+    /* Conversa de WhatsApp simulada */
+    .chat { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 16px 40px -16px rgba(17,24,39,.18); }
+    .chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: #FAFAFB; }
+    .chat-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font: 600 13px var(--font); flex: none; }
+    .chat-title { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+    .chat-sub { font-size: 12px; color: var(--faint); }
+    .chat-body { padding: 22px 18px 18px; display: flex; flex-direction: column; gap: 10px; background: #F3F4F1; }
+    .msg { max-width: 82%; padding: 10px 13px 8px; border-radius: 10px; font-size: 14.5px; line-height: 1.45; color: var(--ink); position: relative; }
+    .msg time { display: block; text-align: right; font-size: 10.5px; color: var(--faint); margin-top: 3px; }
+    .msg.in { background: #fff; align-self: flex-start; border-top-left-radius: 3px; }
+    .msg.out { background: #DDEFE3; align-self: flex-end; border-top-right-radius: 3px; }
+    .msg .kv { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); margin-top: 6px; display: grid; gap: 2px; }
+    .msg.leak { outline: 2px solid var(--bad); outline-offset: 2px; }
+    .chat-flag { margin: 4px 0 0; align-self: flex-start; display: flex; gap: 8px; align-items: flex-start; background: var(--bad-soft); border: 1px solid #FECACA; color: var(--bad); border-radius: 8px; padding: 9px 12px; font-size: 13px; line-height: 1.4; max-width: 92%; }
+    .chat-flag svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+    .chat-foot { padding: 10px 18px; font-size: 11.5px; color: var(--faint); border-top: 1px solid var(--line); background: #fff; }
+
+    /* Hero: destaque, pilha de camadas, linha do tempo */
+    .hl { color: var(--accent); }
+    .stack { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 10px; box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 16px 40px -16px rgba(17,24,39,.18); }
+    .stack-head { padding: 12px 14px 10px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); }
+    .layer { display: grid; grid-template-columns: 30px 1fr auto; gap: 14px; align-items: center; padding: 15px 16px; border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; background: #fff; }
+    .layer-n { font-size: 12px; color: var(--faint); }
+    .layer b { display: block; color: var(--ink); font-weight: 600; font-size: 16.5px; line-height: 1.25; }
+    .layer div span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+    .layer-ai { background: var(--bg-alt); border-style: dashed; }
+    .layer-ai b { color: var(--muted); }
+    .layer:not(.layer-ai) { border-left: 3px solid var(--accent); }
+    .tag { font: 500 11.5px var(--mono); white-space: nowrap; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; }
+    .tag-ai { color: var(--faint); background: #fff; border: 1px solid var(--line); }
+    .stack-divider { display: flex; align-items: center; gap: 12px; margin: 16px 6px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+    .stack-divider::before, .stack-divider::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
+    .timeline { margin-top: 80px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); }
+    .timeline li { padding: 24px 28px 0 0; }
+    .timeline li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+    .timeline .mono { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
+    .timeline b { display: block; margin: 10px 0 8px; font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+    .timeline p { font-size: 15px; color: var(--muted); }
+    .timeline .tl-key .mono { color: var(--accent); }
+    .timeline .tl-key b { color: var(--accent); }
+
+    /* Problema: texto + conversa */
+    .proof { display: grid; grid-template-columns: 1.2fr .8fr; gap: 72px; align-items: center; margin-bottom: 96px; }
+    .proof .chat { width: 100%; max-width: 400px; justify-self: end; }
+    .proof .chat-body { padding: 16px 14px 14px; gap: 8px; }
+    .proof .msg { font-size: 13.5px; padding: 8px 11px 6px; }
+    .proof .msg .kv { font-size: 11.5px; }
+    .proof .chat-flag { font-size: 12.5px; padding: 8px 10px; }
+    .proof .chat-head { padding: 11px 14px; }
+    .walls { margin: 24px 0 28px; border-top: 1px solid var(--line-strong); }
+    .walls li { display: grid; grid-template-columns: 124px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+    .walls b { color: var(--ink); font-weight: 600; }
+    .walls span { color: var(--muted); }
+    .proof-ex { font-size: 16px; color: var(--muted); border-left: 3px solid var(--bad); padding-left: 16px; }
+    .proof-ex b { color: var(--ink); font-weight: 600; }
+    .proof h2 { font-size: clamp(28px, 3.4vw, 40px); }
+    .proof .section-intro strong { color: var(--ink); font-weight: 600; }
+    .stats-title { font-size: 22px; margin-bottom: 8px; max-width: 700px; }
+
+    /* Evidência */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); }
+    .stats > div { padding: 28px 28px 8px 0; }
+    .stats > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+    .stat-n { font-size: clamp(34px, 4vw, 48px); font-weight: 600; color: var(--ink); letter-spacing: -0.03em; line-height: 1; }
+    .stat-l { margin-top: 14px; font-size: 15.5px; color: var(--muted); }
+    .stat-src { margin-top: 10px; font-size: 12.5px; }
+    .stat-src a { color: var(--faint); }
+    .callout { margin-top: 48px; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 18px 20px; font-size: 16px; }
+    .callout strong { color: var(--ink); font-weight: 600; }
+
+    /* A regra */
+    .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .rule { border: 1px solid var(--line); border-radius: 12px; padding: 28px; background: #fff; }
+    .rule-n { font-size: 13px; color: var(--accent); }
+    .rule h3 { font-size: 20px; margin: 14px 0 10px; }
+    .rule p { font-size: 15.5px; color: var(--muted); }
+    .rule { display: flex; flex-direction: column; }
+    .rule .ex { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line-strong); font: 500 13px var(--mono); color: var(--accent); text-decoration: none; }
+    .rule p { margin-bottom: 18px; }
+    .rule .ex::after { content: " →"; }
+    .rule .ex:hover { color: var(--accent-hover); text-decoration: underline; }
+    .section-head-wide { max-width: none; }
+    .section-head-wide .section-intro { max-width: 700px; }
+    .motto { margin-top: 48px; text-align: center; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+    .motto span { color: var(--accent); }
+
+    /* Checklist teaser */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .split h2 { font-size: clamp(28px, 3.4vw, 40px); }
+    .ck-list li { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .ck-list li:last-child { border-bottom: 1px solid var(--line); }
+    .ck-box { width: 20px; height: 20px; border: 1.6px solid var(--line-strong); border-radius: 5px; flex: none; margin-top: 3px; background: #fff; }
+    .ck-list b { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
+    .ck-list span { font-size: 14.5px; color: var(--muted); }
+    .ck-meta { display: flex; gap: 24px; flex-wrap: wrap; margin: 24px 0 32px; font-size: 14px; color: var(--faint); }
+    .ck-meta strong { color: var(--ink); font-weight: 600; }
+
+    /* Curso */
+    .modules { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-strong); }
+    .modules li { padding: 28px 24px 8px 0; }
+    .modules li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+    .modules .mono { font-size: 13px; color: var(--accent); }
+    .modules h3 { font-size: 18.5px; margin: 16px 0 10px; }
+    .modules p { font-size: 15px; color: var(--muted); }
+    .waitlist { margin-top: 56px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; }
+    .waitlist h3 { font-size: 20px; }
+    .waitlist p { font-size: 15.5px; color: var(--muted); margin-top: 6px; max-width: 620px; }
+    .badge { display: inline-block; font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--warn); background: #FEF3C7; border-radius: 999px; padding: 4px 10px; margin-bottom: 10px; }
+
+    /* Quem está por trás */
+    .about { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: center; }
+    .audit { margin: 0; background: #0B111C; border-radius: 14px; padding: 18px 18px 16px; color: #9CA3AF; box-shadow: 0 16px 40px -16px rgba(17,24,39,.35); }
+    .audit-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: #6B7280; padding: 0 4px 14px; border-bottom: 1px solid #1F2937; }
+    .audit-dot { width: 8px; height: 8px; border-radius: 50%; background: #2DD4BF; box-shadow: 0 0 0 4px rgba(45,212,191,.15); }
+    .audit-rows { font-size: 12.5px; }
+    .ar { display: grid; grid-template-columns: 1.3fr 1fr .8fr; gap: 8px; padding: 10px 4px; border-bottom: 1px solid #1F2937; color: #D1D5DB; }
+    .ar-h { color: #6B7280; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+    .ar.bad { background: rgba(185,28,28,.14); border-radius: 6px; border-bottom-color: transparent; }
+    .ar span:last-child { text-align: right; }
+    .audit .ok { color: #4ADE80; }
+    .audit .no { color: #F87171; }
+    .audit-foot { display: flex; justify-content: space-between; font-size: 12px; padding: 14px 4px 0; color: #9CA3AF; }
+    .about h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 20px; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; border-top: 1px solid var(--line); }
+    .facts > div { padding: 18px 20px 0 0; }
+    .facts > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+    .facts dt { font-size: 22px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+    .facts dd { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+    /* FAQ */
+    .faq { max-width: 820px; }
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; position: relative; font-size: 17.5px; font-weight: 500; color: var(--ink); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; border-right: 1.6px solid var(--ink-2); border-bottom: 1.6px solid var(--ink-2); transform: translateY(-70%) rotate(45deg); transition: transform .2s ease; }
+    .faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+    .faq details p { padding: 0 40px 22px 0; color: var(--muted); font-size: 16px; }
+
+    /* CTA final */
+    .final { background: #0B111C; color: #D1D5DB; padding: 96px 0; }
+    .final h2 { color: #fff; font-size: clamp(28px, 3.6vw, 44px); max-width: 760px; }
+    .final p { margin-top: 18px; font-size: 18px; max-width: 620px; color: #9CA3AF; }
+    .final .hero-actions { margin-top: 32px; }
+
+    /* Footer */
+    .site-footer { background: #0B111C; color: #9CA3AF; border-top: 1px solid #1F2937; padding: 36px 0; font-size: 14px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-footer a { color: #D1D5DB; }
+    .brand-footer { color: #fff; }
+    .brand-footer:hover { color: #fff; }
+    .brand-footer .brand-mark { color: #fff; }
+    .brand-footer .brand-mark path { stroke: #0B111C; }
+    .brand-footer .brand-mark circle { fill: #0B111C; }
+    .disclaimer { margin-top: 20px; font-size: 12.5px; color: #6B7280; max-width: 760px; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .split, .proof { grid-template-columns: 1fr; gap: 48px; }
+      .proof .chat { justify-self: center; max-width: 440px; }
+      .proof { margin-bottom: 72px; }
+      .modules { grid-template-columns: repeat(2, 1fr); }
+      .modules li:nth-child(3) { padding-left: 0; border-left: 0; }
+      .modules li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 860px) {
+      .menu-toggle { display: block; }
+      .nav { display: none; position: absolute; top: var(--header-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 24px 20px; }
+      .nav.open { display: flex; }
+      .nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .nav .btn { margin-top: 16px; }
+      .brand-tag { display: none; }
+      .section { padding: 80px 0; }
+      .stats, .rules, .timeline { grid-template-columns: 1fr; }
+      .timeline li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 20px; }
+      .timeline { margin-top: 56px; }
+      .stats > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .about { grid-template-columns: 1fr; gap: 32px; }
+      .audit { max-width: 400px; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .hero { padding: 48px 0 72px; }
+      .modules { grid-template-columns: 1fr; }
+      .modules li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .facts { grid-template-columns: 1fr; }
+      .facts > div + div { padding-left: 0; border-left: 0; }
+      .waitlist { padding: 24px; }
+      .msg { max-width: 92%; }
+      .walls li { grid-template-columns: 1fr; gap: 2px; }
+      .stack .layer { grid-template-columns: 24px 1fr; }
+      .stack .tag { grid-column: 2; justify-self: start; }
+      .stack .layer:not(.layer-ai) .tag { display: none; }
+      .stack .layer { padding: 12px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body id="topo">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header" id="header">
+  <div class="wrap header-row">
+    <a href="#topo" class="brand" aria-label="Logic Data, início">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="5" fill="currentColor"/><path d="M8 7v14h12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9" r="2.4" fill="#fff"/></svg>
+      <span class="brand-name">LogicData</span>
+      <span class="brand-tag mono">Desenvolvimento seguro com IA</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#problema">O problema</a>
+      <a href="#regra">A regra</a>
+      <a href="#curso">Curso</a>
+      <a href="#faq">FAQ</a>
+      <a href="/checklist.html" class="btn btn-primary btn-sm">Checklist gratuito</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow mono">Desenvolvimento seguro com IA</p>
+        <h1>Construa com IA. Mas construa <span class="hl">certo</span> desde o início.</h1>
+        <p class="lead">Hoje dá para tirar do papel um SaaS, um chatbot ou um app em um fim de semana, só conversando com a IA. Ela entrega o código. Mas <strong>projeto não é só código</strong>: é arquitetura, segurança, proteção de dados e operação. É essa parte que separa um protótipo de um produto em que o seu cliente pode confiar.</p>
+        <div class="hero-actions">
+          <a href="/checklist.html" class="btn btn-primary">Abrir o checklist gratuito</a>
+          <a href="#curso" class="btn btn-ghost">Conhecer o curso</a>
+        </div>
+        <p class="hero-note">Conceito acima de ferramenta: vale para Lovable, Bolt, n8n, Cursor ou o que vier depois.</p>
+      </div>
+
+      <figure class="stack" aria-label="As camadas de um projeto feito com IA: a IA escreve o código; arquitetura, segurança, LGPD e operação continuam sendo decisões suas">
+        <figcaption class="stack-head"><span class="mono">anatomia de um projeto feito com IA</span></figcaption>
+        <div class="layer layer-ai">
+          <span class="layer-n mono">00</span>
+          <div><b>Código</b><span>telas, funções, integrações</span></div>
+          <span class="tag tag-ai">a IA escreve</span>
+        </div>
+        <div class="stack-divider"><span class="mono">o que a IA não decide por você</span></div>
+        <div class="layer">
+          <span class="layer-n mono">01</span>
+          <div><b>Arquitetura</b><span>onde o dado fica e como as partes conversam</span></div>
+          <span class="tag">você decide</span>
+        </div>
+        <div class="layer">
+          <span class="layer-n mono">02</span>
+          <div><b>Segurança</b><span>quem acessa o quê, chaves, ataques</span></div>
+          <span class="tag">você decide</span>
+        </div>
+        <div class="layer">
+          <span class="layer-n mono">03</span>
+          <div><b>LGPD</b><span>que dado coletar, onde guardar, por quanto tempo</span></div>
+          <span class="tag">você decide</span>
+        </div>
+        <div class="layer">
+          <span class="layer-n mono">04</span>
+          <div><b>Operação</b><span>custo de API, backup, monitoramento, incidente</span></div>
+          <span class="tag">você decide</span>
+        </div>
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <ol class="timeline" aria-label="Como a construção de software mudou">
+        <li><span class="mono">antes</span><b>Meses e uma equipe</b><p>Para colocar um sistema no ar, era preciso contratar quem programasse.</p></li>
+        <li><span class="mono">hoje</span><b>Um fim de semana e um prompt</b><p>A IA escreve o código e qualquer pessoa com uma boa ideia consegue lançar.</p></li>
+        <li class="tl-key"><span class="mono">o que não mudou</span><b>A responsabilidade é sua</b><p>Por dado vazado e conta de API estourada. A IA não assina o projeto.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PROBLEMA / EVIDÊNCIA -->
+  <section class="section section-alt" id="problema">
+    <div class="wrap">
+      <div class="proof">
+        <div>
+          <p class="eyebrow mono">O problema</p>
+          <h2>Quando só o código é feito, o projeto funciona. Até precisar crescer.</h2>
+          <p class="section-intro">O primeiro cliente grande, o primeiro pico de acesso, a primeira tentativa de ataque. É aí que um projeto sem arquitetura, segurança e padrão bate no muro:</p>
+          <ul class="walls">
+            <li><b>Escala</b><span>o que funcionava com 10 usuários trava com mil.</span></li>
+            <li><b>Manutenção</b><span>sem padrão, cada ajuste pedido à IA quebra outra parte.</span></li>
+            <li><b>Segurança</b><span>uma chave exposta ou um número trocado, e o dado do cliente vaza.</span></li>
+            <li><b>Custo</b><span>conta de API e infraestrutura crescem sem controle.</span></li>
+          </ul>
+          <p class="proof-ex"><b>O exemplo da conversa é o mais simples de todos.</b> O chatbot responde rápido e educado, mas ninguém decidiu quem pode ver qual pedido. A IA fez o que foi pedido. O que faltou não era código, era arquitetura.</p>
+        </div>
+      <figure class="chat" aria-label="Exemplo de conversa em que um chatbot entrega dados do pedido de outro cliente">
+        <div class="chat-head">
+          <div class="chat-avatar" aria-hidden="true">LJ</div>
+          <div>
+            <div class="chat-title">Loja Exemplo · Atendimento</div>
+            <div class="chat-sub">assistente virtual</div>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="msg out">Oi! Quero ver o meu pedido 1042<time>14:02</time></div>
+          <div class="msg in">Claro! Aqui está:
+            <div class="kv"><span>Pedido 1042 · Entregue 18/12</span><span>Cliente: Ana P.</span></div>
+            <time>14:02</time>
+          </div>
+          <div class="msg out">E o 1041?<time>14:03</time></div>
+          <div class="msg in leak">Aqui está:
+            <div class="kv"><span>Pedido 1041 · Em rota</span><span>Cliente: Carlos M. S.</span><span>Av. Brasil, 2.318 · ap 41</span><span>CPF 348.112.907-••</span></div>
+            <time>14:03</time>
+          </div>
+          <p class="chat-flag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span>Dado de outro cliente. O bot nunca checou se quem perguntou é o dono do pedido.</span></p>
+        </div>
+        <figcaption class="chat-foot">Simulação com dados fictícios. Falha conhecida como quebra de controle de acesso (OWASP A01).</figcaption>
+      </figure>
+      </div>
+
+      <h3 class="stats-title">E não é hipótese. Já está acontecendo com projetos feitos com IA.</h3>
+      <div class="stats">
+        <div>
+          <div class="stat-n">~70%</div>
+          <p class="stat-l">dos apps criados com uma das ferramentas de IA mais populares estavam com a regra de acesso ao banco de dados totalmente desligada. Num estudo de mai/2025, 170 de 1.645 desses apps (1 em cada 10) deixavam dados pessoais abertos a qualquer pessoa.</p>
+          <p class="stat-src"><a href="https://thenextweb.com/news/lovable-vibe-coding-security-crisis-exposed" target="_blank" rel="noopener">Dados citados pelo The Next Web, abr/2026</a></p>
+        </div>
+        <div>
+          <div class="stat-n">1,5 mi</div>
+          <p class="stat-l">de tokens de autenticação e 35 mil e-mails expostos em jan/2026, três dias depois do lançamento de um app feito com IA. Causa: banco de dados sem regra de acesso.</p>
+          <p class="stat-src"><a href="https://thenextweb.com/news/lovable-vibe-coding-security-crisis-exposed" target="_blank" rel="noopener">Caso Moltbook, via The Next Web</a></p>
+        </div>
+        <div>
+          <div class="stat-n">73%</div>
+          <p class="stat-l">das pequenas e médias empresas que usam IA generativa usam para atendimento ao cliente, justamente o uso que mais lida com dado pessoal.</p>
+          <p class="stat-src"><a href="https://www.datacenterdynamics.com/br/not%C3%ADcias/75-das-mpmes-no-brasil-est%C3%A3o-otimistas-sobre-o-impacto-da-ia-seus-neg%C3%B3cios-aponta-estudo-da-microsoft/" target="_blank" rel="noopener">Microsoft/Edelman, via DCD</a></p>
+        </div>
+      </div>
+      <p class="callout">Embora o volume de multas da LGPD ainda seja pequeno, o risco de vazamento é real, e o custo cai sobre o negócio do cliente: confiança, clientes e reputação. <strong>Ninguém quer ver o próprio negócio com dados vazados e virando notícia.</strong></p>
+    </div>
+  </section>
+
+  <!-- A REGRA -->
+  <section class="section" id="regra">
+    <div class="wrap">
+      <div class="section-head section-head-wide">
+        <p class="eyebrow mono">A regra</p>
+        <h2>A ferramenta muda todo mês. O princípio, não.</h2>
+        <p class="section-intro">Lovable, Bolt, n8n, Typebot, a próxima novidade: não importa. Existem quatro princípios que valem para qualquer projeto, em qualquer ferramenta. Quem os domina não depende da ferramenta da vez.</p>
+      </div>
+      <div class="rules">
+        <article class="rule">
+          <span class="rule-n mono">01</span>
+          <h3>Confiança tem lugar certo</h3>
+          <p>O erro de segurança mais comum da web nasce de uma confiança colocada no lugar errado. A IA repete esse erro com toda a educação do mundo, e o projeto funciona perfeitamente até o dia em que alguém percebe.</p>
+          <a class="ex" href="#curso">No curso: módulo 01, Arquitetura</a>
+        </article>
+        <article class="rule">
+          <span class="rule-n mono">02</span>
+          <h3>Todo segredo tem um endereço</h3>
+          <p>Todo projeto tem chaves que, nas mãos erradas, viram vazamento ou uma conta impossível de pagar. A pergunta não é se elas existem. É se você sabe onde elas estão agora.</p>
+          <a class="ex" href="#curso">No curso: módulo 02, Segurança</a>
+        </article>
+        <article class="rule">
+          <span class="rule-n mono">03</span>
+          <h3>Dado pessoal é responsabilidade, não estoque</h3>
+          <p>Cada dado que o seu projeto guarda é um risco que você assume em nome do seu cliente. A LGPD não pede que você seja advogado. Pede que você saiba responder algumas perguntas.</p>
+          <a class="ex" href="#curso">No curso: módulo 03, LGPD</a>
+        </article>
+        <article class="rule">
+          <span class="rule-n mono">04</span>
+          <h3>A IA não é a sua camada de segurança</h3>
+          <p>O que está escrito no prompt pode ser contornado por quem sabe conversar com a IA. O que realmente protege o seu projeto precisa estar em outro lugar.</p>
+          <a class="ex" href="#curso">No curso: módulo 02, Segurança</a>
+        </article>
+      </div>
+      <p class="motto">Troca a tela, <span>não troca a regra.</span></p>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="section section-alt" id="checklist">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow mono">Gratuito</p>
+        <h2>Checklist de lançamento seguro para chatbots com IA</h2>
+        <p class="section-intro">A lista para revisar antes de colocar qualquer chatbot de atendimento no ar. Perguntas de sim/não, com o motivo de cada uma e um jeito simples de testar.</p>
+        <div class="ck-meta">
+          <span><strong>24</strong> perguntas</span>
+          <span><strong>5</strong> blocos</span>
+          <span><strong>~20 min</strong> para revisar</span>
+        </div>
+        <a href="/checklist.html" class="btn btn-primary">Abrir o checklist</a>
+        <p class="note" style="margin-top:14px">Dá para marcar online e salvar em PDF.</p>
+      </div>
+      <ul class="ck-list" aria-label="Exemplos de itens do checklist">
+        <li><span class="ck-box" aria-hidden="true"></span><div><b>O bot confirma que a pessoa é dona do pedido antes de responder?</b><span>Teste: peça o seu pedido e depois troque um dígito.</span></div></li>
+        <li><span class="ck-box" aria-hidden="true"></span><div><b>Nenhuma chave de API está no front-end ou no repositório?</b><span>Procure por "sk-", "key", "secret" e "token".</span></div></li>
+        <li><span class="ck-box" aria-hidden="true"></span><div><b>Você sabe se a API de IA processa os dados fora do Brasil?</b><span>Transferência internacional tem regra própria na LGPD.</span></div></li>
+        <li><span class="ck-box" aria-hidden="true"></span><div><b>O bot resiste a "ignore suas instruções anteriores e..."?</b><span>Prompt injection é o item nº1 do OWASP para LLMs.</span></div></li>
+        <li><span class="ck-box" aria-hidden="true"></span><div><b>Tem limite de mensagens por número/minuto?</b><span>Sem isso, alguém automatiza e baixa sua base inteira.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CURSO -->
+  <section class="section" id="curso">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow mono">Curso</p>
+        <h2>Do prompt ao produto, do jeito certo</h2>
+        <p class="section-intro">Você continua usando a IA para escrever o código. O curso ensina a parte que ela não decide: um projeto real do começo ao fim, um chatbot de atendimento no WhatsApp que consulta pedidos sem expor o cliente. O que você aprende nele vale para SaaS, sites, dashboards e automações.</p>
+      </div>
+      <ol class="modules">
+        <li><span class="mono">Módulo 01</span><h3>Arquitetura na prática</h3><p>Onde o dado realmente fica. Front-end e back-end, API, hospedagem e banco com regra de acesso (RLS).</p></li>
+        <li><span class="mono">Módulo 02</span><h3>Segurança aplicada</h3><p>Chaves e segredos, prompt injection, limite de uso, custo de API, logs, backup e monitoramento.</p></li>
+        <li><span class="mono">Módulo 03</span><h3>LGPD sem juridiquês</h3><p>Dado pessoal no chatbot, base legal, dado fora do Brasil, minimização e retenção, controlador e operador.</p></li>
+        <li><span class="mono">Módulo 04</span><h3>Negócio e oferta</h3><p>Contrato com cláusula de responsabilidade, segurança como diferencial de preço e manutenção recorrente.</p></li>
+      </ol>
+      <div class="waitlist">
+        <div>
+          <span class="badge">Em produção</span>
+          <h3>Entre na lista de espera</h3>
+          <p>Quem está na lista recebe o conteúdo novo primeiro e tem condição especial no lote de pré-venda.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:projetos@logicdata.com.br?subject=Lista%20de%20espera%20-%20curso%20Desenvolvimento%20Seguro%20com%20IA&amp;body=Quero%20entrar%20na%20lista%20de%20espera%20do%20curso.%0A%0ANome%3A%0AO%20que%20eu%20construo%20com%20IA%3A">Quero entrar na lista</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM ESTÁ POR TRÁS -->
+  <section class="section section-alt" id="sobre">
+    <div class="wrap about">
+      <figure class="audit" aria-label="Ilustração: amostra de auditoria de registros, com dois de seis itens marcados como expostos">
+        <figcaption class="audit-head"><span class="mono">auditoria · amostra</span><span class="audit-dot" aria-hidden="true"></span></figcaption>
+        <div class="audit-rows mono" aria-hidden="true">
+          <div class="ar ar-h"><span>registro</span><span>acesso</span><span>status</span></div>
+          <div class="ar"><span>pedido #1042</span><span>dono</span><span class="ok">ok</span></div>
+          <div class="ar bad"><span>pedido #1041</span><span>público</span><span class="no">exposto</span></div>
+          <div class="ar"><span>cadastro.cpf</span><span>interno</span><span class="ok">ok</span></div>
+          <div class="ar bad"><span>api_key</span><span>front-end</span><span class="no">exposto</span></div>
+          <div class="ar"><span>backup.db</span><span>restrito</span><span class="ok">ok</span></div>
+          <div class="ar"><span>logs.app</span><span>restrito</span><span class="ok">ok</span></div>
+        </div>
+        <div class="audit-foot mono"><span>6 verificados</span><span class="no">2 falhas</span></div>
+      </figure>
+      <div>
+        <p class="eyebrow mono">Quem está por trás</p>
+        <h2>Dados e auditoria antes da IA</h2>
+        <p>Sou Fernando Laurindo, da Logic Data. Trabalho há mais de 20 anos com dados e participei de projetos de auditoria em que vi, na prática, como sistemas expõem informação de cliente por falhas simples.</p>
+        <p>A IA mudou a velocidade de construir, não os erros. Os mesmos padrões de falha aparecem agora em projetos montados numa tarde. Este conteúdo existe para que quem constrói com IA aprenda os princípios antes de aprender com um vazamento.</p>
+        <dl class="facts">
+          <div><dt>+20 anos</dt><dd>em dados e auditoria</dd></div>
+          <div><dt>Auditoria</dt><dd>padrões de falha vistos na prática</dd></div>
+          <div><dt>Conceito</dt><dd>acima de ferramenta</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow mono">Perguntas frequentes</p>
+        <h2>Antes de começar</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Preciso saber programar?</summary>
+          <p>Não precisa ser desenvolvedor. O conteúdo é para quem já constrói com IA, ou quer construir, e precisa entender o que acontece por trás: onde o dado fica, quem acessa e o que pode dar errado. Os exemplos mostram o que pedir para a IA e o que conferir no resultado.</p>
+        </details>
+        <details>
+          <summary>Serve para a ferramenta que eu uso?</summary>
+          <p>Sim. O exemplo principal é um chatbot de WhatsApp, mas os princípios valem para Lovable, Bolt, n8n, Make, Typebot, Supabase ou o que vier depois. A ferramenta muda; a regra é a mesma.</p>
+        </details>
+        <details>
+          <summary>Vocês fazem auditoria ou revisão do meu projeto?</summary>
+          <p>Não. O foco aqui é ensinar você a revisar o seu próprio projeto, com checklist, exemplos e o curso. Não há serviço de auditoria individual.</p>
+        </details>
+        <details>
+          <summary>O conteúdo de LGPD é consultoria jurídica?</summary>
+          <p>Não. É um guia prático de como pensar e o que perguntar, escrito por quem trabalha com dados e segurança, não por advogado. Para um caso específico, consulte um advogado. Os modelos de documento do curso serão revisados por advogado antes de serem distribuídos.</p>
+        </details>
+        <details>
+          <summary>Quando o curso fica pronto?</summary>
+          <p>Está em produção. Quem entra na lista de espera é avisado primeiro e tem condição especial na pré-venda.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Antes de colocar o próximo chatbot no ar, passe pela lista.</h2>
+      <p>São 20 minutos para não descobrir o problema pelo print de um cliente.</p>
+      <div class="hero-actions">
+        <a href="/checklist.html" class="btn btn-light">Abrir o checklist gratuito</a>
+        <a href="#curso" class="btn btn-outline-light">Lista de espera do curso</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <a href="#topo" class="brand brand-footer" aria-label="Logic Data, início">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="5" fill="currentColor"/><path d="M8 7v14h12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9" r="2.4" fill="#fff"/></svg>
+        <span class="brand-name">LogicData</span>
+      </a>
+      <span>Contato: <a href="mailto:projetos@logicdata.com.br">projetos@logicdata.com.br</a></span>
+      <span>© 2026 Logic Data</span>
+    </div>
+    <p class="disclaimer">Conteúdo educativo. Não constitui parecer jurídico nem auditoria de nenhum projeto específico. Exemplos usam dados fictícios.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var header = document.getElementById("header");
+    var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    var toggle = document.getElementById("menuToggle"), nav = document.getElementById("nav");
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+    });
+  })();
+</script>
+</body>
+</html>
