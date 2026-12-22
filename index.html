@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Logic Data | BI e Dados para Logística</title>
-  <meta name="description" content="Consultoria em BI para logística. O LogicBi transforma os dados da sua operação em indicadores claros, atualizados automaticamente e acessíveis pelo navegador.">
+  <title>Logic Data | Desenvolvimento Seguro com IA</title>
+  <meta name="description" content="A IA escreve o código. Aprenda a parte que ela não decide: arquitetura, segurança, LGPD e operação, desde o início. Checklist gratuito de lançamento seguro.">
   <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:title" content="Logic Data | Desenvolvimento Seguro com IA">
+  <meta property="og:description" content="Construa com IA. Mas construa certo desde o início: arquitetura, segurança, LGPD e operação.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://logicdata.com.br/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js");</script>
   <style>
-    /* LogicData · mesmo sistema visual do site last mile
-       Paleta: grafite + branco + um acento (azul petróleo). Sem gradientes, sem glow. */
+    /* Logic Data · Desenvolvimento Seguro com IA
+       Mesmo sistema visual da landing anterior: grafite + branco + azul petróleo. */
     :root {
       --bg: #FFFFFF; --bg-alt: #F5F6F8;
       --line: #E5E7EB; --line-strong: #D1D5DB;
       --ink: #111827; --ink-2: #374151; --muted: #4B5563; --faint: #6B7280;
       --accent: #0B5563; --accent-hover: #08434E; --accent-soft: #E7F0F1;
-      --ok: #15803D; --warn: #B45309;
+      --ok: #15803D; --warn: #B45309; --bad: #B91C1C; --bad-soft: #FEF2F2;
       --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       --wrap: 1160px; --header-h: 68px;
@@ -34,7 +37,6 @@
     p { margin: 0 0 1em; } p:last-child { margin-bottom: 0; }
     ul, ol { margin: 0; padding: 0; list-style: none; }
     .mono { font-family: var(--mono); font-feature-settings: "zero" 1; }
-    .nowrap { white-space: nowrap; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
     .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 100; }
     .skip:focus { left: 8px; color: #fff; }
@@ -48,8 +50,9 @@
     .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
     .btn-light { background: #fff; color: var(--ink); }
     .btn-light:hover { background: #E5E7EB; color: var(--ink); }
+    .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+    .btn-outline-light:hover { border-color: #fff; color: #fff; }
     .btn-sm { padding: 10px 14px; font-size: 14.5px; }
-    .btn-block { width: 100%; }
 
     /* Header */
     .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(160%) blur(8px); -webkit-backdrop-filter: saturate(160%) blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
@@ -63,7 +66,6 @@
     .nav { display: flex; align-items: center; gap: 28px; }
     .nav a:not(.btn) { color: var(--ink-2); text-decoration: none; font-size: 15px; }
     .nav a:not(.btn):hover { color: var(--ink); }
-    .nav-cta { margin-left: 4px; }
     .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); background: #fff; border-radius: 8px; cursor: pointer; padding: 0; position: relative; }
     .menu-toggle span { position: absolute; left: 11px; right: 11px; height: 1.6px; background: var(--ink); transition: transform .2s ease, top .2s ease; }
     .menu-toggle span:first-child { top: 16px; }
@@ -74,237 +76,236 @@
     /* Seções */
     .section { padding: 104px 0; }
     .section-alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .section-head { max-width: 680px; margin-bottom: 56px; }
-    .section-head h2, .editorial h2, .contact h2 { font-size: clamp(28px, 3.4vw, 40px); }
+    .section-head { max-width: 700px; margin-bottom: 56px; }
+    .section-head h2 { font-size: clamp(28px, 3.4vw, 40px); }
     .section-intro { margin-top: 16px; color: var(--muted); font-size: 18px; }
     .eyebrow { font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; font-weight: 500; }
     .note { font-size: 13px; color: var(--faint); }
 
     /* Hero */
-    .hero { padding: 64px 0 0; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+    .hero { padding: 72px 0 96px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
     .hero h1 { font-size: clamp(36px, 4.6vw, 56px); letter-spacing: -0.032em; line-height: 1.05; }
-    .lead { font-size: 19px; color: var(--muted); margin-top: 24px; max-width: 540px; }
+    .lead { font-size: 19px; color: var(--muted); margin-top: 24px; max-width: 560px; }
     .lead strong { color: var(--ink); font-weight: 500; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
-    .hero-note { font-size: 12px; color: var(--faint); margin-top: 20px; }
+    .hero-note { font-size: 13px; color: var(--faint); margin-top: 18px; }
 
-    /* Janela do LogicBi (iframe com as telas reais) */
-    .frame { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 12px 32px -12px rgba(17,24,39,.12); }
-    .frame-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: #FAFAFB; }
-    .frame-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); display: inline-flex; align-items: center; gap: 8px; }
-    .frame-kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
-    .frame-side { font-size: 11.5px; color: var(--faint); }
-    .stage { position: relative; width: 100%; overflow: hidden; background: #F1F5F9; }
-    .stage iframe { position: absolute; top: 0; left: 0; width: 1440px; border: 0; transform-origin: top left; pointer-events: none; }
+    /* Conversa de WhatsApp simulada */
+    .chat { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 16px 40px -16px rgba(17,24,39,.18); }
+    .chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: #FAFAFB; }
+    .chat-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font: 600 13px var(--font); flex: none; }
+    .chat-title { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+    .chat-sub { font-size: 12px; color: var(--faint); }
+    .chat-body { padding: 22px 18px 18px; display: flex; flex-direction: column; gap: 10px; background: #F3F4F1; }
+    .msg { max-width: 82%; padding: 10px 13px 8px; border-radius: 10px; font-size: 14.5px; line-height: 1.45; color: var(--ink); position: relative; }
+    .msg time { display: block; text-align: right; font-size: 10.5px; color: var(--faint); margin-top: 3px; }
+    .msg.in { background: #fff; align-self: flex-start; border-top-left-radius: 3px; }
+    .msg.out { background: #DDEFE3; align-self: flex-end; border-top-right-radius: 3px; }
+    .msg .kv { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); margin-top: 6px; display: grid; gap: 2px; }
+    .msg.leak { outline: 2px solid var(--bad); outline-offset: 2px; }
+    .chat-flag { margin: 4px 0 0; align-self: flex-start; display: flex; gap: 8px; align-items: flex-start; background: var(--bad-soft); border: 1px solid #FECACA; color: var(--bad); border-radius: 8px; padding: 9px 12px; font-size: 13px; line-height: 1.4; max-width: 92%; }
+    .chat-flag svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+    .chat-foot { padding: 10px 18px; font-size: 11.5px; color: var(--faint); border-top: 1px solid var(--line); background: #fff; }
 
-    /* Ficha técnica */
-    .spec { margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-    .spec > div { padding: 22px 24px 26px 0; }
-    .spec > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
-    .spec dt { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); margin-bottom: 6px; }
-    .spec dd { margin: 0; color: var(--ink); font-weight: 500; font-size: 16px; }
-    .spec dd small { display: block; font-weight: 400; font-size: 13.5px; color: var(--faint); margin-top: 2px; }
+    /* Hero: destaque, pilha de camadas, linha do tempo */
+    .hl { color: var(--accent); }
+    .stack { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 10px; box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 16px 40px -16px rgba(17,24,39,.18); }
+    .stack-head { padding: 12px 14px 10px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); }
+    .layer { display: grid; grid-template-columns: 30px 1fr auto; gap: 14px; align-items: center; padding: 15px 16px; border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; background: #fff; }
+    .layer-n { font-size: 12px; color: var(--faint); }
+    .layer b { display: block; color: var(--ink); font-weight: 600; font-size: 16.5px; line-height: 1.25; }
+    .layer div span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+    .layer-ai { background: var(--bg-alt); border-style: dashed; }
+    .layer-ai b { color: var(--muted); }
+    .layer:not(.layer-ai) { border-left: 3px solid var(--accent); }
+    .tag { font: 500 11.5px var(--mono); white-space: nowrap; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; }
+    .tag-ai { color: var(--faint); background: #fff; border: 1px solid var(--line); }
+    .stack-divider { display: flex; align-items: center; gap: 12px; margin: 16px 6px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+    .stack-divider::before, .stack-divider::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
+    .timeline { margin-top: 80px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); }
+    .timeline li { padding: 24px 28px 0 0; }
+    .timeline li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+    .timeline .mono { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
+    .timeline b { display: block; margin: 10px 0 8px; font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+    .timeline p { font-size: 15px; color: var(--muted); }
+    .timeline .tl-key .mono { color: var(--accent); }
+    .timeline .tl-key b { color: var(--accent); }
 
-    /* Produto em ação: abas com barra de progresso */
-    .tabs { position: relative; display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 28px; }
-    .tabs button { position: relative; background: none; border: 0; padding: 0 0 12px; cursor: pointer; font: 500 14.5px var(--font); color: var(--faint); text-align: left; transition: color .2s ease; }
-    .tabs button .mono { font-size: 11.5px; margin-right: 6px; color: inherit; }
-    .tabs button:hover, .tabs button[aria-selected="true"] { color: var(--ink); }
-    .tabs button i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); overflow: hidden; }
-    .tabs button i b { position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-    .tabs button[aria-selected="true"] i b { animation: tabfill var(--slide-ms, 4000ms) linear forwards; }
-    @keyframes tabfill { to { transform: scaleX(1); } }
-    .caption { margin-top: 18px; color: var(--muted); font-size: 15.5px; }
-    .caption strong { color: var(--ink); font-weight: 600; }
+    /* Problema: texto + conversa */
+    .proof { display: grid; grid-template-columns: 1.2fr .8fr; gap: 72px; align-items: center; margin-bottom: 96px; }
+    .proof .chat { width: 100%; max-width: 400px; justify-self: end; }
+    .proof .chat-body { padding: 16px 14px 14px; gap: 8px; }
+    .proof .msg { font-size: 13.5px; padding: 8px 11px 6px; }
+    .proof .msg .kv { font-size: 11.5px; }
+    .proof .chat-flag { font-size: 12.5px; padding: 8px 10px; }
+    .proof .chat-head { padding: 11px 14px; }
+    .walls { margin: 24px 0 28px; border-top: 1px solid var(--line-strong); }
+    .walls li { display: grid; grid-template-columns: 124px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+    .walls b { color: var(--ink); font-weight: 600; }
+    .walls span { color: var(--muted); }
+    .proof-ex { font-size: 16px; color: var(--muted); border-left: 3px solid var(--bad); padding-left: 16px; }
+    .proof-ex b { color: var(--ink); font-weight: 600; }
+    .proof h2 { font-size: clamp(28px, 3.4vw, 40px); }
+    .proof .section-intro strong { color: var(--ink); font-weight: 600; }
+    .stats-title { font-size: 22px; margin-bottom: 8px; max-width: 700px; }
 
-    /* Antes x depois */
-    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .compare-col { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px 28px 30px; }
-    .compare-col.after { border-top: 3px solid var(--accent); }
-    .compare-col h3 { font-size: 20px; margin: 6px 0 20px; }
-    .compare-kicker { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); }
-    .compare li { position: relative; padding: 12px 0 12px 22px; border-top: 1px solid var(--line); font-size: 15.5px; color: var(--ink-2); }
-    .compare li::before { content: ""; position: absolute; left: 0; top: 21px; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
-    .compare .after li::before { background: var(--ok); }
-    .center-cta { margin-top: 40px; }
-
-    /* Passos (arquitetura) */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line-strong); }
-    .steps li { padding: 28px 28px 8px 0; position: relative; }
-    .steps li + li { padding-left: 28px; border-left: 1px solid var(--line); }
-    .step-n { display: inline-block; font-size: 13px; color: var(--accent); margin-bottom: 18px; }
-    .steps h3 { font-size: 19px; margin-bottom: 10px; }
-    .steps p { font-size: 15.5px; color: var(--muted); }
-    .callout { margin-top: 48px; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 18px 20px; }
+    /* Evidência */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); }
+    .stats > div { padding: 28px 28px 8px 0; }
+    .stats > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+    .stat-n { font-size: clamp(34px, 4vw, 48px); font-weight: 600; color: var(--ink); letter-spacing: -0.03em; line-height: 1; }
+    .stat-l { margin-top: 14px; font-size: 15.5px; color: var(--muted); }
+    .stat-src { margin-top: 10px; font-size: 12.5px; }
+    .stat-src a { color: var(--faint); }
+    .callout { margin-top: 48px; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 18px 20px; font-size: 16px; }
     .callout strong { color: var(--ink); font-weight: 600; }
-    .callout p { color: var(--muted); font-size: 15.5px; }
 
-    /* Módulos */
-    .modules { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line); }
-    .modules li { padding: 26px 24px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
-    .module-code { display: block; font-size: 12.5px; color: var(--accent); margin-bottom: 14px; }
-    .modules h3 { font-size: 18px; margin-bottom: 8px; }
+    /* A regra */
+    .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .rule { border: 1px solid var(--line); border-radius: 12px; padding: 28px; background: #fff; }
+    .rule-n { font-size: 13px; color: var(--accent); }
+    .rule h3 { font-size: 20px; margin: 14px 0 10px; }
+    .rule p { font-size: 15.5px; color: var(--muted); }
+    .rule { display: flex; flex-direction: column; }
+    .rule .ex { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line-strong); font: 500 13px var(--mono); color: var(--accent); text-decoration: none; }
+    .rule p { margin-bottom: 18px; }
+    .rule .ex::after { content: " →"; }
+    .rule .ex:hover { color: var(--accent-hover); text-decoration: underline; }
+    .section-head-wide { max-width: none; }
+    .section-head-wide .section-intro { max-width: 700px; }
+    .motto { margin-top: 48px; text-align: center; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+    .motto span { color: var(--accent); }
+
+    /* Checklist teaser */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .split h2 { font-size: clamp(28px, 3.4vw, 40px); }
+    .ck-list li { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .ck-list li:last-child { border-bottom: 1px solid var(--line); }
+    .ck-box { width: 20px; height: 20px; border: 1.6px solid var(--line-strong); border-radius: 5px; flex: none; margin-top: 3px; background: #fff; }
+    .ck-list b { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
+    .ck-list span { font-size: 14.5px; color: var(--muted); }
+    .ck-meta { display: flex; gap: 24px; flex-wrap: wrap; margin: 24px 0 32px; font-size: 14px; color: var(--faint); }
+    .ck-meta strong { color: var(--ink); font-weight: 600; }
+
+    /* Curso */
+    .modules { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-strong); }
+    .modules li { padding: 28px 24px 8px 0; }
+    .modules li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+    .modules .mono { font-size: 13px; color: var(--accent); }
+    .modules h3 { font-size: 18.5px; margin: 16px 0 10px; }
     .modules p { font-size: 15px; color: var(--muted); }
+    .waitlist { margin-top: 56px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; }
+    .waitlist h3 { font-size: 20px; }
+    .waitlist p { font-size: 15.5px; color: var(--muted); margin-top: 6px; max-width: 620px; }
+    .badge { display: inline-block; font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--warn); background: #FEF3C7; border-radius: 999px; padding: 4px 10px; margin-bottom: 10px; }
 
-    /* Editorial / autoridade */
-    .editorial { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: start; }
-    .editorial-text h2 { margin-bottom: 28px; }
-    .editorial-text p { font-size: 18px; color: var(--ink-2); max-width: 620px; }
-    .editorial-text p + p { margin-top: 1.1em; }
-    .stats { margin: 0; border-top: 1px solid var(--line-strong); }
-    .stats > div { padding: 26px 0; border-bottom: 1px solid var(--line); }
-    .stats dt { font-size: clamp(36px, 4vw, 48px); font-weight: 600; color: var(--ink); letter-spacing: -0.03em; line-height: 1; }
-    .stats dd { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; }
-
-    /* Como funciona */
-    .flow ol { counter-reset: f; }
-    .flow li { counter-increment: f; position: relative; padding: 0 0 26px 42px; }
-    .flow li:last-child { padding-bottom: 0; }
-    .flow li::before { content: counter(f); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; font: 500 12px/24px var(--mono); text-align: center; color: var(--ink); }
-    .flow li:not(:last-child)::after { content: ""; position: absolute; left: 12.5px; top: 30px; bottom: 4px; width: 1px; background: var(--line); }
-    .flow strong { display: block; color: var(--ink); font-weight: 600; font-size: 17.5px; }
-    .flow span { display: block; color: var(--muted); font-size: 15.5px; margin-top: 2px; }
-    .cta-card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px; padding: 28px; position: sticky; top: calc(var(--header-h) + 24px); }
-    .cta-card h3 { font-size: 22px; margin: 4px 0 6px; }
-    .cta-card > p { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; }
-    .checks { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
-    .checks li { position: relative; padding-left: 24px; font-size: 14.5px; color: var(--ink-2); }
-    .checks li::before { content: ""; position: absolute; left: 3px; top: 5px; width: 6px; height: 11px; border-right: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(45deg); }
+    /* Quem está por trás */
+    .about { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: center; }
+    .audit { margin: 0; background: #0B111C; border-radius: 14px; padding: 18px 18px 16px; color: #9CA3AF; box-shadow: 0 16px 40px -16px rgba(17,24,39,.35); }
+    .audit-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: #6B7280; padding: 0 4px 14px; border-bottom: 1px solid #1F2937; }
+    .audit-dot { width: 8px; height: 8px; border-radius: 50%; background: #2DD4BF; box-shadow: 0 0 0 4px rgba(45,212,191,.15); }
+    .audit-rows { font-size: 12.5px; }
+    .ar { display: grid; grid-template-columns: 1.3fr 1fr .8fr; gap: 8px; padding: 10px 4px; border-bottom: 1px solid #1F2937; color: #D1D5DB; }
+    .ar-h { color: #6B7280; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+    .ar.bad { background: rgba(185,28,28,.14); border-radius: 6px; border-bottom-color: transparent; }
+    .ar span:last-child { text-align: right; }
+    .audit .ok { color: #4ADE80; }
+    .audit .no { color: #F87171; }
+    .audit-foot { display: flex; justify-content: space-between; font-size: 12px; padding: 14px 4px 0; color: #9CA3AF; }
+    .about h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 20px; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; border-top: 1px solid var(--line); }
+    .facts > div { padding: 18px 20px 0 0; }
+    .facts > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+    .facts dt { font-size: 22px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+    .facts dd { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 
     /* FAQ */
-    .faq-wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: 72px; align-items: start; }
-    .faq-wrap .section-head { margin-bottom: 0; }
-    .faq { border-top: 1px solid var(--line); }
-    .faq details { border-bottom: 1px solid var(--line); }
-    .faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; position: relative; color: var(--ink); font-weight: 500; font-size: 17.5px; }
+    .faq { max-width: 820px; }
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; position: relative; font-size: 17.5px; font-weight: 500; color: var(--ink); }
     .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: rotate(45deg); transition: transform .2s ease, margin-top .2s ease; }
-    .faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
-    .faq details p { color: var(--muted); padding: 0 40px 24px 0; }
+    .faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; border-right: 1.6px solid var(--ink-2); border-bottom: 1.6px solid var(--ink-2); transform: translateY(-70%) rotate(45deg); transition: transform .2s ease; }
+    .faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+    .faq details p { padding: 0 40px 22px 0; color: var(--muted); font-size: 16px; }
 
-    /* Contato (faixa escura) */
-    .contact-section { background: var(--ink); color: #D1D5DB; }
-    .contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 72px; align-items: start; }
-    .contact h2 { color: #fff; margin-bottom: 20px; }
-    .contact .eyebrow { color: #7FB7C1; }
-    .contact-text > p { color: #9CA3AF; font-size: 18px; max-width: 520px; }
-    .channels { border-top: 1px solid #263041; }
-    .channels li { display: grid; grid-template-columns: 110px 1fr; padding: 14px 0; border-bottom: 1px solid #263041; align-items: baseline; }
-    .channels .mono { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: #6B7280; }
-    .channels a, .channels li > span:last-child { color: #fff; text-decoration: none; }
-    .channels a:hover { text-decoration: underline; color: #fff; }
-    .contact-side .btn { margin-top: 28px; }
+    /* CTA final */
+    .final { background: #0B111C; color: #D1D5DB; padding: 96px 0; }
+    .final h2 { color: #fff; font-size: clamp(28px, 3.6vw, 44px); max-width: 760px; }
+    .final p { margin-top: 18px; font-size: 18px; max-width: 620px; color: #9CA3AF; }
+    .final .hero-actions { margin-top: 32px; }
 
     /* Footer */
-    .site-footer { background: #0B111C; color: #9CA3AF; padding: 56px 0 28px; font-size: 15px; }
-    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; }
-    .brand-footer, .brand-footer:hover { color: #fff; }
+    .site-footer { background: #0B111C; color: #9CA3AF; border-top: 1px solid #1F2937; padding: 36px 0; font-size: 14px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-footer a { color: #D1D5DB; }
+    .brand-footer { color: #fff; }
+    .brand-footer:hover { color: #fff; }
     .brand-footer .brand-mark { color: #fff; }
-    .brand-footer .brand-mark path, .brand-footer .brand-mark circle { stroke: #0B111C; }
+    .brand-footer .brand-mark path { stroke: #0B111C; }
     .brand-footer .brand-mark circle { fill: #0B111C; }
-    .footer-about { margin-top: 14px; max-width: 340px; }
-    .footer-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: #6B7280; margin-bottom: 12px; }
-    .site-footer ul li { padding: 4px 0; }
-    .site-footer a:not(.brand) { color: #D1D5DB; text-decoration: none; }
-    .site-footer a:not(.brand):hover { color: #fff; text-decoration: underline; }
-    .footer-bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid #1F2937; font-size: 13px; color: #6B7280; }
+    .disclaimer { margin-top: 20px; font-size: 12.5px; color: #6B7280; max-width: 760px; }
 
-    /* E-mail flutuante */
-    .float-mail { position: fixed; right: 24px; bottom: 24px; z-index: 40; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; box-shadow: 0 10px 24px -10px rgba(17,24,39,.5); opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease, background-color .15s ease; }
-    .float-mail.show { opacity: 1; transform: none; }
-    .float-mail:hover { background: var(--accent-hover); }
-    .float-mail svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* Revelar ao rolar */
-    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-    .js .reveal.in { opacity: 1; transform: none; }
-    .js .steps .reveal:nth-child(2) { transition-delay: .1s; }
-    .js .steps .reveal:nth-child(3) { transition-delay: .2s; }
-    .js .steps .reveal:nth-child(4) { transition-delay: .3s; }
-    .js .hero-copy > * { opacity: 0; transform: translateY(14px); animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards; }
-    .js .hero-copy > :nth-child(2) { animation-delay: .08s; }
-    .js .hero-copy > :nth-child(3) { animation-delay: .16s; }
-    .js .hero-copy > :nth-child(4) { animation-delay: .24s; }
-    .js .hero-copy > :nth-child(5) { animation-delay: .32s; }
-    @keyframes rise { to { opacity: 1; transform: none; } }
-
-    /* Responsivo */
     @media (max-width: 1024px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
-      .editorial, .faq-wrap, .contact { grid-template-columns: 1fr; gap: 48px; }
-      .cta-card { position: static; max-width: 560px; }
-      .steps { grid-template-columns: 1fr 1fr; }
-      .steps li:nth-child(3) { padding-left: 0; border-left: 0; }
-      .steps li:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .spec { grid-template-columns: 1fr 1fr; }
-      .spec > div:nth-child(3) { padding-left: 0; border-left: 0; }
-      .spec > div:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .modules { grid-template-columns: 1fr 1fr; }
+      .hero-grid, .split, .proof { grid-template-columns: 1fr; gap: 48px; }
+      .proof .chat { justify-self: center; max-width: 440px; }
+      .proof { margin-bottom: 72px; }
+      .modules { grid-template-columns: repeat(2, 1fr); }
+      .modules li:nth-child(3) { padding-left: 0; border-left: 0; }
+      .modules li:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 860px) {
-      body { font-size: 16px; }
       .menu-toggle { display: block; }
-      .nav { position: fixed; inset: var(--header-h) 0 auto 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 24px 24px; transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility .18s; }
-      .nav.open { transform: none; opacity: 1; visibility: visible; }
-      .nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
-      .nav-cta { margin: 16px 0 0; padding: 14px; }
-      .section { padding: 72px 0; }
-      .section-head { margin-bottom: 40px; }
-      .compare { grid-template-columns: 1fr; }
-      .tabs { flex-wrap: nowrap; overflow-x: auto; gap: 18px; margin: 0 -24px 24px; padding: 0 24px; scrollbar-width: none; }
-      .tabs::-webkit-scrollbar { display: none; }
-      .tabs button { white-space: nowrap; flex: none; }
+      .nav { display: none; position: absolute; top: var(--header-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 8px 24px 20px; }
+      .nav.open { display: flex; }
+      .nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .nav .btn { margin-top: 16px; }
+      .brand-tag { display: none; }
+      .section { padding: 80px 0; }
+      .stats, .rules, .timeline { grid-template-columns: 1fr; }
+      .timeline li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 20px; }
+      .timeline { margin-top: 56px; }
+      .stats > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .about { grid-template-columns: 1fr; gap: 32px; }
+      .audit { max-width: 400px; }
     }
     @media (max-width: 600px) {
-      .wrap { padding: 0 20px; }
-      .tabs { margin: 0 -20px 24px; padding: 0 20px; }
-      .brand-tag { display: none; }
-      .hero { padding-top: 40px; }
-      .lead { font-size: 17.5px; }
-      .hero-actions .btn { flex: 1 1 100%; }
-      .spec { grid-template-columns: 1fr; }
-      .spec > div, .spec > div + div { padding: 16px 0; border-left: 0; }
-      .spec > div + div { border-top: 1px solid var(--line); }
-      .steps, .modules { grid-template-columns: 1fr; }
-      .steps li, .steps li + li { padding: 24px 0; border-left: 0; }
-      .steps li + li { border-top: 1px solid var(--line); }
-      .compare-col { padding: 22px; }
-      .channels li { grid-template-columns: 90px 1fr; }
-      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-      .editorial-text p, .contact-text > p { font-size: 17px; }
-      .float-mail { right: 16px; bottom: 16px; }
+      body { font-size: 16px; }
+      .hero { padding: 48px 0 72px; }
+      .modules { grid-template-columns: 1fr; }
+      .modules li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .facts { grid-template-columns: 1fr; }
+      .facts > div + div { padding-left: 0; border-left: 0; }
+      .waitlist { padding: 24px; }
+      .msg { max-width: 92%; }
+      .walls li { grid-template-columns: 1fr; gap: 2px; }
+      .stack .layer { grid-template-columns: 24px 1fr; }
+      .stack .tag { grid-column: 2; justify-self: start; }
+      .stack .layer:not(.layer-ai) .tag { display: none; }
+      .stack .layer { padding: 12px 14px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .js .reveal, .js .hero-copy > * { opacity: 1 !important; transform: none !important; }
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; animation: none !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
 </head>
-<body>
-
+<body id="topo">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="site-header" id="topo">
+<header class="site-header" id="header">
   <div class="wrap header-row">
-    <a href="#topo" class="brand" aria-label="LogicData, início">
+    <a href="#topo" class="brand" aria-label="Logic Data, início">
       <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="5" fill="currentColor"/><path d="M8 7v14h12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9" r="2.4" fill="#fff"/></svg>
       <span class="brand-name">LogicData</span>
-      <span class="brand-tag mono">BI para logística</span>
+      <span class="brand-tag mono">Desenvolvimento seguro com IA</span>
     </a>
-
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#servicos">Serviços</a>
-      <a href="#dores">Como ajudamos</a>
-      <a href="#processo">Como funciona</a>
+      <a href="#problema">O problema</a>
+      <a href="#regra">A regra</a>
+      <a href="#curso">Curso</a>
       <a href="#faq">FAQ</a>
-      <a href="mailto:projetos@logicdata.com.br" class="btn btn-primary btn-sm nav-cta">Diagnóstico gratuito</a>
+      <a href="/checklist.html" class="btn btn-primary btn-sm">Checklist gratuito</a>
     </nav>
-
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
-      <span></span><span></span>
-    </button>
   </div>
 </header>
 
@@ -312,384 +313,313 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow mono">Consultoria em BI para logística</p>
-          <h1>Dados que geram resultado.</h1>
-          <p class="lead">Elimine o caos das planilhas e transforme os dados da sua operação logística em informações claras e disponíveis em tempo integral, através de <strong>um painel de BI automatizado e livre de processos manuais.</strong></p>
-          <div class="hero-actions">
-            <a href="mailto:projetos@logicdata.com.br" class="btn btn-primary">Quero um diagnóstico gratuito</a>
-            <a href="#servicos" class="btn btn-ghost">Conhecer os serviços</a>
-          </div>
-          <p class="mono hero-note">100% foco em logística · diagnóstico gratuito · sem compromisso</p>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow mono">Desenvolvimento seguro com IA</p>
+        <h1>Construa com IA. Mas construa <span class="hl">certo</span> desde o início.</h1>
+        <p class="lead">Hoje dá para tirar do papel um SaaS, um chatbot ou um app em um fim de semana, só conversando com a IA. Ela entrega o código. Mas <strong>projeto não é só código</strong>: é arquitetura, segurança, proteção de dados e operação. É essa parte que separa um protótipo de um produto em que o seu cliente pode confiar.</p>
+        <div class="hero-actions">
+          <a href="/checklist.html" class="btn btn-primary">Abrir o checklist gratuito</a>
+          <a href="#curso" class="btn btn-ghost">Conhecer o curso</a>
         </div>
-
-        <figure class="frame" aria-label="Tela real do LogicBi">
-          <div class="frame-head">
-            <span class="mono frame-kicker">LogicBi · acesso seguro</span>
-            <span class="mono frame-side">Assim fica sua operação</span>
-          </div>
-          <div class="stage" id="hero-stage" data-h="900">
-            <iframe id="hero-frame" src="/mockup_01_inicio.html" scrolling="no" title="Painel operacional do LogicBi" tabindex="-1" loading="eager"></iframe>
-          </div>
-        </figure>
+        <p class="hero-note">Conceito acima de ferramenta: vale para Lovable, Bolt, n8n, Cursor ou o que vier depois.</p>
       </div>
 
-      <dl class="spec">
-        <div><dt class="mono">Acesso</dt><dd>100% web <small>qualquer navegador, sem instalação</small></dd></div>
-        <div><dt class="mono">Atualização</dt><dd>Automática <small>dados novos a cada hora</small></dd></div>
-        <div><dt class="mono">Ambiente</dt><dd>Isolado <small>seus dados, hospedados no Brasil</small></dd></div>
-        <div><dt class="mono">Foco</dt><dd>100% logística <small>+20 anos em operações e dados</small></dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- PRODUTO EM AÇÃO -->
-  <section class="section" id="produto">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow mono">Veja o produto em ação</p>
-        <h2>Toda a sua operação, centralizada num único lugar.</h2>
-        <p class="section-intro">KPIs e indicadores atualizados automaticamente a cada hora. Para a causa raiz, ferramentas formais de diagnóstico que guiam sua equipe até o plano de ação. Explore as telas reais do LogicBi.</p>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="Telas do LogicBi" id="produto-tabs">
-        <button role="tab" aria-selected="true" data-src="/mockup_01_inicio.html" data-cap="<strong>Painel Operacional</strong>: OTD, pedidos que vencem hoje e risco de extravio, num relance."><span class="mono">01</span>Painel<i><b></b></i></button>
-        <button role="tab" aria-selected="false" data-src="/mockup_02_kpis.html" data-cap="<strong>KPIs e Performance</strong>: SLA da transportadora e do last mile, por cliente, cidade e entregador."><span class="mono">02</span>KPIs<i><b></b></i></button>
-        <button role="tab" aria-selected="false" data-src="/mockup_04_sla_lastmile.html" data-cap="<strong>SLA Last Mile</strong>: isola a responsabilidade do parceiro de última milha, com % no prazo e antecedência média."><span class="mono">03</span>SLA Last Mile<i><b></b></i></button>
-        <button role="tab" aria-selected="false" data-src="/mockup_06_controle.html" data-cap="<strong>Controle Operacional</strong>: todos os pedidos em aberto, em que etapa estão, quantos vencem hoje."><span class="mono">04</span>Controle<i><b></b></i></button>
-        <button role="tab" aria-selected="false" data-src="/mockup_07_causa_acao.html" data-cap="<strong>Causa e Ação</strong>: Pareto de atrasos com drill-down até o entregador, plano de ação integrado."><span class="mono">05</span>Causa e Ação<i><b></b></i></button>
-        <button role="tab" aria-selected="false" data-src="/mockup_08_contas_receber.html" data-cap="<strong>Contas a Receber</strong>: fechamentos por cliente com controle de vencimento e emissão de NF."><span class="mono">06</span>Contas a Receber<i><b></b></i></button>
-        <button role="tab" aria-selected="false" data-src="/mockup_09_contas_pagar.html" data-cap="<strong>Contas a Pagar</strong>: fechamento de entregadores com comissão, bônus, ônus e extrato gerados automaticamente."><span class="mono">07</span>Contas a Pagar<i><b></b></i></button>
-      </div>
-
-      <figure class="frame">
-        <div class="frame-head">
-          <span class="mono frame-kicker">LogicBi · acesso seguro</span>
-          <span class="mono frame-side">Dados de demonstração</span>
+      <figure class="stack" aria-label="As camadas de um projeto feito com IA: a IA escreve o código; arquitetura, segurança, LGPD e operação continuam sendo decisões suas">
+        <figcaption class="stack-head"><span class="mono">anatomia de um projeto feito com IA</span></figcaption>
+        <div class="layer layer-ai">
+          <span class="layer-n mono">00</span>
+          <div><b>Código</b><span>telas, funções, integrações</span></div>
+          <span class="tag tag-ai">a IA escreve</span>
         </div>
-        <div class="stage" id="produto-stage" data-h="1300">
-          <iframe id="produto-frame" src="/mockup_01_inicio.html" scrolling="no" title="Tela do LogicBi" tabindex="-1"></iframe>
+        <div class="stack-divider"><span class="mono">o que a IA não decide por você</span></div>
+        <div class="layer">
+          <span class="layer-n mono">01</span>
+          <div><b>Arquitetura</b><span>onde o dado fica e como as partes conversam</span></div>
+          <span class="tag">você decide</span>
+        </div>
+        <div class="layer">
+          <span class="layer-n mono">02</span>
+          <div><b>Segurança</b><span>quem acessa o quê, chaves, ataques</span></div>
+          <span class="tag">você decide</span>
+        </div>
+        <div class="layer">
+          <span class="layer-n mono">03</span>
+          <div><b>LGPD</b><span>que dado coletar, onde guardar, por quanto tempo</span></div>
+          <span class="tag">você decide</span>
+        </div>
+        <div class="layer">
+          <span class="layer-n mono">04</span>
+          <div><b>Operação</b><span>custo de API, backup, monitoramento, incidente</span></div>
+          <span class="tag">você decide</span>
         </div>
       </figure>
-
-      <p class="caption" id="produto-cap" aria-live="polite"><strong>Painel Operacional</strong>: OTD, pedidos que vencem hoje e risco de extravio, num relance.</p>
-      <p class="note">Telas com dados de demonstração. No seu ambiente: dados reais e visuais construídos sob medida. Cada indicador, agrupamento e visão é projetado para a sua operação, não para uma operação genérica.</p>
     </div>
-  </section>
 
-  <!-- ANTES X DEPOIS -->
-  <section class="section section-alt" id="dores">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow mono">Reconhece essa realidade?</p>
-        <h2>A rotina de quem vive sem dados na ponta dos dedos</h2>
-      </div>
-
-      <div class="compare">
-        <div class="compare-col reveal">
-          <span class="mono compare-kicker">Antes</span>
-          <h3>O dia a dia sem LogicBi</h3>
-          <ul>
-            <li>Cada função abre um sistema diferente pra montar o número que precisa. Ninguém tem a visão inteira ao mesmo tempo.</li>
-            <li>OTD e SLA calculados à mão, em planilha. Chegam atrasados e cada um tem um número diferente.</li>
-            <li>Quando o responsável sai, o conhecimento vai junto e começa tudo do zero.</li>
-            <li>Para investigar a causa de um atraso: abre TMS, abre planilha, cruza tudo na mão. E ainda pode estar errado.</li>
-            <li>Fechamento de entregadores linha a linha, sem controle automático de comissão, bônus e descontos.</li>
-          </ul>
-        </div>
-        <div class="compare-col after reveal">
-          <span class="mono compare-kicker">Depois</span>
-          <h3>Com o LogicBi implantado</h3>
-          <ul>
-            <li>KPIs, SLA e status de cada pedido numa tela só, atualizada a cada hora, acessível de qualquer dispositivo.</li>
-            <li>OTD e OTIF calculados automaticamente, com filtro por cliente, cidade e entregador, sem digitar nada.</li>
-            <li>O conhecimento está no sistema. Quem entra na equipe já encontra tudo estruturado e funcionando.</li>
-            <li>Do macro até o entregador em três cliques: Pareto de causas, drill-down e plano de ação integrado.</li>
-            <li>Fechamento automático de entregadores. Comissão, bônus, ônus e extrato gerados com os dados das entregas.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="center-cta">
-        <a href="mailto:projetos@logicdata.com.br" class="btn btn-primary">Quero um diagnóstico gratuito</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ARQUITETURA -->
-  <section class="section" id="arquitetura">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow mono">Arquitetura</p>
-        <h2>Da coleta ao insight.</h2>
-        <p class="section-intro">Sem intervenção manual. Do TMS à tela em menos de uma hora.</p>
-      </div>
-
-      <ol class="steps">
-        <li class="reveal">
-          <span class="mono step-n">01</span>
-          <h3>Seus dados</h3>
-          <p>ERP, TMS, planilhas. Qualquer fonte.</p>
-        </li>
-        <li class="reveal">
-          <span class="mono step-n">02</span>
-          <h3>Integração automática</h3>
-          <p>RPA coleta e normaliza, sem toque manual.</p>
-        </li>
-        <li class="reveal">
-          <span class="mono step-n">03</span>
-          <h3>Processamento</h3>
-          <p>KPIs calculados e indicadores atualizados.</p>
-        </li>
-        <li class="reveal">
-          <span class="mono step-n">04</span>
-          <h3>LogicBi</h3>
-          <p>Painel pronto em qualquer dispositivo.</p>
-        </li>
+      <ol class="timeline" aria-label="Como a construção de software mudou">
+        <li><span class="mono">antes</span><b>Meses e uma equipe</b><p>Para colocar um sistema no ar, era preciso contratar quem programasse.</p></li>
+        <li><span class="mono">hoje</span><b>Um fim de semana e um prompt</b><p>A IA escreve o código e qualquer pessoa com uma boa ideia consegue lançar.</p></li>
+        <li class="tl-key"><span class="mono">o que não mudou</span><b>A responsabilidade é sua</b><p>Por dado vazado e conta de API estourada. A IA não assina o projeto.</p></li>
       </ol>
-
-      <div class="callout reveal">
-        <p><strong>Zero retrabalho manual.</strong> Nenhum dado é digitado: o sistema lê, normaliza e envia automaticamente. Sua equipe foca em decidir, não em coletar.</p>
-      </div>
     </div>
   </section>
 
-  <!-- MÓDULOS -->
-  <section class="section section-alt" id="servicos">
+  <!-- PROBLEMA / EVIDÊNCIA -->
+  <section class="section section-alt" id="problema">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow mono">Plataforma</p>
-        <h2>O que está incluído.</h2>
-        <p class="section-intro">Todos os módulos do LogicBi, hospedado e operado pela Logic Data. Sua equipe acessa pelo navegador, sem instalar nada.</p>
+      <div class="proof">
+        <div>
+          <p class="eyebrow mono">O problema</p>
+          <h2>Quando só o código é feito, o projeto funciona. Até precisar crescer.</h2>
+          <p class="section-intro">O primeiro cliente grande, o primeiro pico de acesso, a primeira tentativa de ataque. É aí que um projeto sem arquitetura, segurança e padrão bate no muro:</p>
+          <ul class="walls">
+            <li><b>Escala</b><span>o que funcionava com 10 usuários trava com mil.</span></li>
+            <li><b>Manutenção</b><span>sem padrão, cada ajuste pedido à IA quebra outra parte.</span></li>
+            <li><b>Segurança</b><span>uma chave exposta ou um número trocado, e o dado do cliente vaza.</span></li>
+            <li><b>Custo</b><span>conta de API e infraestrutura crescem sem controle.</span></li>
+          </ul>
+          <p class="proof-ex"><b>O exemplo da conversa é o mais simples de todos.</b> O chatbot responde rápido e educado, mas ninguém decidiu quem pode ver qual pedido. A IA fez o que foi pedido. O que faltou não era código, era arquitetura.</p>
+        </div>
+      <figure class="chat" aria-label="Exemplo de conversa em que um chatbot entrega dados do pedido de outro cliente">
+        <div class="chat-head">
+          <div class="chat-avatar" aria-hidden="true">LJ</div>
+          <div>
+            <div class="chat-title">Loja Exemplo · Atendimento</div>
+            <div class="chat-sub">assistente virtual</div>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="msg out">Oi! Quero ver o meu pedido 1042<time>14:02</time></div>
+          <div class="msg in">Claro! Aqui está:
+            <div class="kv"><span>Pedido 1042 · Entregue 18/12</span><span>Cliente: Ana P.</span></div>
+            <time>14:02</time>
+          </div>
+          <div class="msg out">E o 1041?<time>14:03</time></div>
+          <div class="msg in leak">Aqui está:
+            <div class="kv"><span>Pedido 1041 · Em rota</span><span>Cliente: Carlos M. S.</span><span>Av. Brasil, 2.318 · ap 41</span><span>CPF 348.112.907-••</span></div>
+            <time>14:03</time>
+          </div>
+          <p class="chat-flag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span>Dado de outro cliente. O bot nunca checou se quem perguntou é o dono do pedido.</span></p>
+        </div>
+        <figcaption class="chat-foot">Simulação com dados fictícios. Falha conhecida como quebra de controle de acesso (OWASP A01).</figcaption>
+      </figure>
       </div>
 
-      <ul class="modules reveal">
-        <li><span class="mono module-code">01</span><h3>KPIs e Performance</h3><p>OTD, OTIF, taxa de insucesso e atrasos por CD. Visibilidade total sem abrir o TMS.</p></li>
-        <li><span class="mono module-code">02</span><h3>Causa e Ação</h3><p>Pareto de atrasos com drill-down até o motorista. Método 5 Porquês e plano 5W2H integrado.</p></li>
-        <li><span class="mono module-code">03</span><h3>Contas a Pagar</h3><p>Fechamento por entregador com bônus por performance. Exportação de PIX em lote.</p></li>
-        <li><span class="mono module-code">04</span><h3>Contas a Receber</h3><p>Faturamento por cliente pagador, status de cobrança e histórico de recebimentos.</p></li>
-        <li><span class="mono module-code">05</span><h3>DRE Automático</h3><p>Demonstração de resultado gerada automaticamente a partir dos dados de entrega e custos.</p></li>
-        <li><span class="mono module-code">06</span><h3>Controle Operacional</h3><p>Visão analítica de todos os pedidos por período, cliente e status, com exportação CSV.</p></li>
-        <li><span class="mono module-code">07</span><h3>Consulta de Pedido</h3><p>Rastreamento detalhado por CTRC com histórico completo de ocorrências.</p></li>
-        <li><span class="mono module-code">08</span><h3>Coleta Automática</h3><p>TMS, planilhas, bancos de dados e APIs. Qualquer fonte, coletada automaticamente. Zero digitação.</p></li>
+      <h3 class="stats-title">E não é hipótese. Já está acontecendo com projetos feitos com IA.</h3>
+      <div class="stats">
+        <div>
+          <div class="stat-n">~70%</div>
+          <p class="stat-l">dos apps criados com uma das ferramentas de IA mais populares estavam com a regra de acesso ao banco de dados totalmente desligada. Num estudo de mai/2025, 170 de 1.645 desses apps (1 em cada 10) deixavam dados pessoais abertos a qualquer pessoa.</p>
+          <p class="stat-src"><a href="https://thenextweb.com/news/lovable-vibe-coding-security-crisis-exposed" target="_blank" rel="noopener">Dados citados pelo The Next Web, abr/2026</a></p>
+        </div>
+        <div>
+          <div class="stat-n">1,5 mi</div>
+          <p class="stat-l">de tokens de autenticação e 35 mil e-mails expostos em jan/2026, três dias depois do lançamento de um app feito com IA. Causa: banco de dados sem regra de acesso.</p>
+          <p class="stat-src"><a href="https://thenextweb.com/news/lovable-vibe-coding-security-crisis-exposed" target="_blank" rel="noopener">Caso Moltbook, via The Next Web</a></p>
+        </div>
+        <div>
+          <div class="stat-n">73%</div>
+          <p class="stat-l">das pequenas e médias empresas que usam IA generativa usam para atendimento ao cliente, justamente o uso que mais lida com dado pessoal.</p>
+          <p class="stat-src"><a href="https://www.datacenterdynamics.com/br/not%C3%ADcias/75-das-mpmes-no-brasil-est%C3%A3o-otimistas-sobre-o-impacto-da-ia-seus-neg%C3%B3cios-aponta-estudo-da-microsoft/" target="_blank" rel="noopener">Microsoft/Edelman, via DCD</a></p>
+        </div>
+      </div>
+      <p class="callout">Embora o volume de multas da LGPD ainda seja pequeno, o risco de vazamento é real, e o custo cai sobre o negócio do cliente: confiança, clientes e reputação. <strong>Ninguém quer ver o próprio negócio com dados vazados e virando notícia.</strong></p>
+    </div>
+  </section>
+
+  <!-- A REGRA -->
+  <section class="section" id="regra">
+    <div class="wrap">
+      <div class="section-head section-head-wide">
+        <p class="eyebrow mono">A regra</p>
+        <h2>A ferramenta muda todo mês. O princípio, não.</h2>
+        <p class="section-intro">Lovable, Bolt, n8n, Typebot, a próxima novidade: não importa. Existem quatro princípios que valem para qualquer projeto, em qualquer ferramenta. Quem os domina não depende da ferramenta da vez.</p>
+      </div>
+      <div class="rules">
+        <article class="rule">
+          <span class="rule-n mono">01</span>
+          <h3>Confiança tem lugar certo</h3>
+          <p>O erro de segurança mais comum da web nasce de uma confiança colocada no lugar errado. A IA repete esse erro com toda a educação do mundo, e o projeto funciona perfeitamente até o dia em que alguém percebe.</p>
+          <a class="ex" href="#curso">No curso: módulo 01, Arquitetura</a>
+        </article>
+        <article class="rule">
+          <span class="rule-n mono">02</span>
+          <h3>Todo segredo tem um endereço</h3>
+          <p>Todo projeto tem chaves que, nas mãos erradas, viram vazamento ou uma conta impossível de pagar. A pergunta não é se elas existem. É se você sabe onde elas estão agora.</p>
+          <a class="ex" href="#curso">No curso: módulo 02, Segurança</a>
+        </article>
+        <article class="rule">
+          <span class="rule-n mono">03</span>
+          <h3>Dado pessoal é responsabilidade, não estoque</h3>
+          <p>Cada dado que o seu projeto guarda é um risco que você assume em nome do seu cliente. A LGPD não pede que você seja advogado. Pede que você saiba responder algumas perguntas.</p>
+          <a class="ex" href="#curso">No curso: módulo 03, LGPD</a>
+        </article>
+        <article class="rule">
+          <span class="rule-n mono">04</span>
+          <h3>A IA não é a sua camada de segurança</h3>
+          <p>O que está escrito no prompt pode ser contornado por quem sabe conversar com a IA. O que realmente protege o seu projeto precisa estar em outro lugar.</p>
+          <a class="ex" href="#curso">No curso: módulo 02, Segurança</a>
+        </article>
+      </div>
+      <p class="motto">Troca a tela, <span>não troca a regra.</span></p>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="section section-alt" id="checklist">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow mono">Gratuito</p>
+        <h2>Checklist de lançamento seguro para chatbots com IA</h2>
+        <p class="section-intro">A lista para revisar antes de colocar qualquer chatbot de atendimento no ar. Perguntas de sim/não, com o motivo de cada uma e um jeito simples de testar.</p>
+        <div class="ck-meta">
+          <span><strong>24</strong> perguntas</span>
+          <span><strong>5</strong> blocos</span>
+          <span><strong>~20 min</strong> para revisar</span>
+        </div>
+        <a href="/checklist.html" class="btn btn-primary">Abrir o checklist</a>
+        <p class="note" style="margin-top:14px">Dá para marcar online e salvar em PDF.</p>
+      </div>
+      <ul class="ck-list" aria-label="Exemplos de itens do checklist">
+        <li><span class="ck-box" aria-hidden="true"></span><div><b>O bot confirma que a pessoa é dona do pedido antes de responder?</b><span>Teste: peça o seu pedido e depois troque um dígito.</span></div></li>
+        <li><span class="ck-box" aria-hidden="true"></span><div><b>Nenhuma chave de API está no front-end ou no repositório?</b><span>Procure por "sk-", "key", "secret" e "token".</span></div></li>
+        <li><span class="ck-box" aria-hidden="true"></span><div><b>Você sabe se a API de IA processa os dados fora do Brasil?</b><span>Transferência internacional tem regra própria na LGPD.</span></div></li>
+        <li><span class="ck-box" aria-hidden="true"></span><div><b>O bot resiste a "ignore suas instruções anteriores e..."?</b><span>Prompt injection é o item nº1 do OWASP para LLMs.</span></div></li>
+        <li><span class="ck-box" aria-hidden="true"></span><div><b>Tem limite de mensagens por número/minuto?</b><span>Sem isso, alguém automatiza e baixa sua base inteira.</span></div></li>
       </ul>
     </div>
   </section>
 
-  <!-- AUTORIDADE -->
-  <section class="section" id="quem-somos">
-    <div class="wrap editorial">
-      <div class="editorial-text reveal">
-        <p class="eyebrow mono">Quem está por trás</p>
-        <h2>Especialistas em dados para logística</h2>
-        <p>A Logic Data nasceu da combinação de experiência real em operações logísticas com profundidade técnica em Business Intelligence. Desenvolvemos e operamos o LogicBi: a plataforma fica hospedada na nossa infraestrutura, e o cliente acessa tudo pelo navegador, de qualquer dispositivo.</p>
-        <p>Cada projeto começa com um diagnóstico real da operação. Só então configuramos e implantamos o LogicBi para o contexto específico do cliente, sem pacotes genéricos, sem instalações e sem retrabalho manual.</p>
+  <!-- CURSO -->
+  <section class="section" id="curso">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow mono">Curso</p>
+        <h2>Do prompt ao produto, do jeito certo</h2>
+        <p class="section-intro">Você continua usando a IA para escrever o código. O curso ensina a parte que ela não decide: um projeto real do começo ao fim, um chatbot de atendimento no WhatsApp que consulta pedidos sem expor o cliente. O que você aprende nele vale para SaaS, sites, dashboards e automações.</p>
       </div>
-      <dl class="stats reveal">
-        <div><dt>+20 anos</dt><dd>em logística e dados</dd></div>
-        <div><dt>100%</dt><dd>foco em logística</dd></div>
-      </dl>
+      <ol class="modules">
+        <li><span class="mono">Módulo 01</span><h3>Arquitetura na prática</h3><p>Onde o dado realmente fica. Front-end e back-end, API, hospedagem e banco com regra de acesso (RLS).</p></li>
+        <li><span class="mono">Módulo 02</span><h3>Segurança aplicada</h3><p>Chaves e segredos, prompt injection, limite de uso, custo de API, logs, backup e monitoramento.</p></li>
+        <li><span class="mono">Módulo 03</span><h3>LGPD sem juridiquês</h3><p>Dado pessoal no chatbot, base legal, dado fora do Brasil, minimização e retenção, controlador e operador.</p></li>
+        <li><span class="mono">Módulo 04</span><h3>Negócio e oferta</h3><p>Contrato com cláusula de responsabilidade, segurança como diferencial de preço e manutenção recorrente.</p></li>
+      </ol>
+      <div class="waitlist">
+        <div>
+          <span class="badge">Em produção</span>
+          <h3>Entre na lista de espera</h3>
+          <p>Quem está na lista recebe o conteúdo novo primeiro e tem condição especial no lote de pré-venda.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:projetos@logicdata.com.br?subject=Lista%20de%20espera%20-%20curso%20Desenvolvimento%20Seguro%20com%20IA&amp;body=Quero%20entrar%20na%20lista%20de%20espera%20do%20curso.%0A%0ANome%3A%0AO%20que%20eu%20construo%20com%20IA%3A">Quero entrar na lista</a>
+      </div>
     </div>
   </section>
 
-  <!-- COMO FUNCIONA -->
-  <section class="section section-alt" id="processo">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow mono">Como funciona</p>
-        <h2>Do diagnóstico à operação rodando: simples assim.</h2>
-      </div>
-
-      <div class="editorial">
-        <div class="flow reveal">
-          <ol>
-            <li><strong>Diagnóstico inicial gratuito</strong><span>Primeira conversa para mapear sua operação, entender os dados disponíveis e identificar as maiores oportunidades.</span></li>
-            <li><strong>Proposta personalizada</strong><span>Apresentamos um plano de ação com escopo, prazos e investimento. Sem surpresas e sem compromisso imediato.</span></li>
-            <li><strong>Implantação do LogicBi</strong><span>Configuramos a plataforma para a sua operação, conectamos as fontes de dados e ativamos os módulos contratados. Você já acessa pelo navegador.</span></li>
-            <li><strong>Capacitação da equipe</strong><span>Preparamos sua equipe para interpretar e utilizar os dados no dia a dia. Autonomia total para quem vai usar.</span></li>
-            <li><strong>Suporte e evolução</strong><span>Acompanhamento contínuo para garantir que a plataforma continue gerando valor à medida que sua operação cresce.</span></li>
-          </ol>
+  <!-- QUEM ESTÁ POR TRÁS -->
+  <section class="section section-alt" id="sobre">
+    <div class="wrap about">
+      <figure class="audit" aria-label="Ilustração: amostra de auditoria de registros, com dois de seis itens marcados como expostos">
+        <figcaption class="audit-head"><span class="mono">auditoria · amostra</span><span class="audit-dot" aria-hidden="true"></span></figcaption>
+        <div class="audit-rows mono" aria-hidden="true">
+          <div class="ar ar-h"><span>registro</span><span>acesso</span><span>status</span></div>
+          <div class="ar"><span>pedido #1042</span><span>dono</span><span class="ok">ok</span></div>
+          <div class="ar bad"><span>pedido #1041</span><span>público</span><span class="no">exposto</span></div>
+          <div class="ar"><span>cadastro.cpf</span><span>interno</span><span class="ok">ok</span></div>
+          <div class="ar bad"><span>api_key</span><span>front-end</span><span class="no">exposto</span></div>
+          <div class="ar"><span>backup.db</span><span>restrito</span><span class="ok">ok</span></div>
+          <div class="ar"><span>logs.app</span><span>restrito</span><span class="ok">ok</span></div>
         </div>
-
-        <aside class="cta-card reveal">
-          <p class="eyebrow mono">Primeiro passo</p>
-          <h3>Diagnóstico gratuito</h3>
-          <p>Sem compromisso. Sem custo. 30 minutos.</p>
-          <a href="mailto:projetos@logicdata.com.br" class="btn btn-primary btn-block">Quero agendar agora</a>
-          <ul class="checks">
-            <li>Mapeamento da sua operação atual</li>
-            <li>Identificação das maiores oportunidades</li>
-            <li>Recomendação de solução sem custo</li>
-            <li>Sem compromisso de contratação</li>
-          </ul>
-        </aside>
+        <div class="audit-foot mono"><span>6 verificados</span><span class="no">2 falhas</span></div>
+      </figure>
+      <div>
+        <p class="eyebrow mono">Quem está por trás</p>
+        <h2>Dados e auditoria antes da IA</h2>
+        <p>Sou Fernando Laurindo, da Logic Data. Trabalho há mais de 20 anos com dados e participei de projetos de auditoria em que vi, na prática, como sistemas expõem informação de cliente por falhas simples.</p>
+        <p>A IA mudou a velocidade de construir, não os erros. Os mesmos padrões de falha aparecem agora em projetos montados numa tarde. Este conteúdo existe para que quem constrói com IA aprenda os princípios antes de aprender com um vazamento.</p>
+        <dl class="facts">
+          <div><dt>+20 anos</dt><dd>em dados e auditoria</dd></div>
+          <div><dt>Auditoria</dt><dd>padrões de falha vistos na prática</dd></div>
+          <div><dt>Conceito</dt><dd>acima de ferramenta</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
   <section class="section" id="faq">
-    <div class="wrap faq-wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow mono">Dúvidas frequentes</p>
-        <h2>Perguntas frequentes</h2>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow mono">Perguntas frequentes</p>
+        <h2>Antes de começar</h2>
       </div>
-      <div class="faq reveal">
+      <div class="faq">
         <details>
-          <summary>Preciso ter uma equipe de TI para contratar a Logic Data?</summary>
-          <p>Não. Trabalhamos diretamente com gestores e operadores, sem necessidade de infraestrutura técnica sofisticada. Nós cuidamos de toda a parte técnica de coleta, modelagem e visualização dos dados.</p>
+          <summary>Preciso saber programar?</summary>
+          <p>Não precisa ser desenvolvedor. O conteúdo é para quem já constrói com IA, ou quer construir, e precisa entender o que acontece por trás: onde o dado fica, quem acessa e o que pode dar errado. Os exemplos mostram o que pedir para a IA e o que conferir no resultado.</p>
         </details>
         <details>
-          <summary>A consultoria serve para transportadoras de pequeno porte?</summary>
-          <p>Sim, e especialmente para pequenas e médias empresas. Operações menores têm muito a ganhar porque costumam tomar decisões sem dados estruturados. Nossos projetos são dimensionados para o volume e a complexidade da sua realidade.</p>
+          <summary>Serve para a ferramenta que eu uso?</summary>
+          <p>Sim. O exemplo principal é um chatbot de WhatsApp, mas os princípios valem para Lovable, Bolt, n8n, Make, Typebot, Supabase ou o que vier depois. A ferramenta muda; a regra é a mesma.</p>
         </details>
         <details>
-          <summary>Como funciona o processo de consultoria?</summary>
-          <p>Começamos com um diagnóstico gratuito para entender sua operação. Em seguida apresentamos uma proposta com escopo e prazo definidos. Aprovada, iniciamos a implementação, que geralmente leva de 1 a 4 semanas dependendo da complexidade.</p>
+          <summary>Vocês fazem auditoria ou revisão do meu projeto?</summary>
+          <p>Não. O foco aqui é ensinar você a revisar o seu próprio projeto, com checklist, exemplos e o curso. Não há serviço de auditoria individual.</p>
+        </details>
+        <details>
+          <summary>O conteúdo de LGPD é consultoria jurídica?</summary>
+          <p>Não. É um guia prático de como pensar e o que perguntar, escrito por quem trabalha com dados e segurança, não por advogado. Para um caso específico, consulte um advogado. Os modelos de documento do curso serão revisados por advogado antes de serem distribuídos.</p>
+        </details>
+        <details>
+          <summary>Quando o curso fica pronto?</summary>
+          <p>Está em produção. Quem entra na lista de espera é avisado primeiro e tem condição especial na pré-venda.</p>
         </details>
       </div>
     </div>
   </section>
 
   <!-- CTA FINAL -->
-  <section class="section contact-section" id="contato">
-    <div class="wrap contact">
-      <div class="contact-text">
-        <p class="eyebrow mono">Próximo passo</p>
-        <h2>Sua operação logística merece decisões baseadas em dados.</h2>
-        <p>Chega de reuniões sem dados, relatórios atrasados e margens que você não consegue explicar. Dê o próximo passo agora.</p>
-      </div>
-      <div class="contact-side">
-        <ul class="channels">
-          <li><span class="mono">E-mail</span><a href="mailto:projetos@logicdata.com.br">projetos@logicdata.com.br</a></li>
-          <li><span class="mono">Diagnóstico</span><span>Sem compromisso · Sem custo · 30 minutos</span></li>
-        </ul>
-        <a href="mailto:projetos@logicdata.com.br" class="btn btn-light">Quero um diagnóstico gratuito</a>
+  <section class="final">
+    <div class="wrap">
+      <h2>Antes de colocar o próximo chatbot no ar, passe pela lista.</h2>
+      <p>São 20 minutos para não descobrir o problema pelo print de um cliente.</p>
+      <div class="hero-actions">
+        <a href="/checklist.html" class="btn btn-light">Abrir o checklist gratuito</a>
+        <a href="#curso" class="btn btn-outline-light">Lista de espera do curso</a>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <a href="#topo" class="brand brand-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <a href="#topo" class="brand brand-footer" aria-label="Logic Data, início">
         <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="5" fill="currentColor"/><path d="M8 7v14h12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9" r="2.4" fill="#fff"/></svg>
         <span class="brand-name">LogicData</span>
       </a>
-      <p class="footer-about">Especialistas em Business Intelligence aplicado à logística. Transformamos dados operacionais em decisões lucrativas para transportadoras e gestores de supply chain.</p>
+      <span>Contato: <a href="mailto:projetos@logicdata.com.br">projetos@logicdata.com.br</a></span>
+      <span>© 2026 Logic Data</span>
     </div>
-    <div>
-      <p class="mono footer-label">Consultoria</p>
-      <ul>
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#dores">Como ajudamos</a></li>
-        <li><a href="#processo">Como funciona</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="mono footer-label">Contato</p>
-      <ul>
-        <li><a href="mailto:projetos@logicdata.com.br">projetos@logicdata.com.br</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <span>© <span id="ano">2026</span> Logic Data. Todos os direitos reservados.</span>
+    <p class="disclaimer">Conteúdo educativo. Não constitui parecer jurídico nem auditoria de nenhum projeto específico. Exemplos usam dados fictícios.</p>
   </div>
 </footer>
 
-<a href="mailto:projetos@logicdata.com.br" class="float-mail" id="float-mail" aria-label="Enviar e-mail para projetos@logicdata.com.br">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-</a>
-
 <script>
-(function () {
-  // Ano no rodapé
-  var ano = document.getElementById('ano');
-  if (ano) ano.textContent = new Date().getFullYear();
-
-  // Borda do header ao rolar
-  var header = document.querySelector('.site-header');
-  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  // Menu mobile
-  var toggle = document.getElementById('menuToggle');
-  var nav = document.getElementById('nav');
-  function setMenu(open) {
-    nav.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-  }
-  toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-  nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-
-  // E-mail flutuante aparece após 2s
-  setTimeout(function () { document.getElementById('float-mail').classList.add('show'); }, 2000);
-
-  // Revelar ao rolar
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  // Escala os iframes (telas desenhadas em 1440px) para caber na moldura
-  function scaleStage(stage) {
-    var frame = stage.querySelector('iframe');
-    var h = Number(stage.dataset.h);
-    var s = stage.offsetWidth / 1440;
-    frame.style.height = h + 'px';
-    frame.style.transform = 'scale(' + s + ')';
-    stage.style.height = (h * s) + 'px';
-  }
-  var stages = document.querySelectorAll('.stage');
-  function scaleAll() { stages.forEach(scaleStage); }
-  scaleAll();
-  window.addEventListener('resize', scaleAll);
-
-  // Abas do produto com troca automática
-  var SLIDE_MS = 4000;
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('#produto-tabs button'));
-  var frame = document.getElementById('produto-frame');
-  var cap = document.getElementById('produto-cap');
-  var tabsBox = document.getElementById('produto-tabs');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var timer = null;
-  tabsBox.style.setProperty('--slide-ms', SLIDE_MS + 'ms');
-
-  function activate(tab) {
-    tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
-    void tab.offsetWidth; // reinicia a barra de progresso
-    tab.setAttribute('aria-selected', 'true');
-    frame.src = tab.dataset.src;
-    cap.innerHTML = tab.dataset.cap;
-    // no celular as abas rolam na horizontal: centraliza a ativa sem mexer na rolagem da página
-    if (tabsBox.scrollWidth > tabsBox.clientWidth) {
-      tabsBox.scrollTo({ left: tab.offsetLeft - (tabsBox.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
-    }
-  }
-  function start() {
-    clearInterval(timer);
-    if (reduce) return;
-    timer = setInterval(function () {
-      var i = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
-      activate(tabs[(i + 1) % tabs.length]);
-    }, SLIDE_MS);
-  }
-  tabs.forEach(function (tab) { tab.addEventListener('click', function () { activate(tab); start(); }); });
-  start();
-})();
+  (function () {
+    var header = document.getElementById("header");
+    var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    var toggle = document.getElementById("menuToggle"), nav = document.getElementById("nav");
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+    });
+  })();
 </script>
 </body>
 </html>
