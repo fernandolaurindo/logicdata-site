@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Logic Data | Desenvolvimento Seguro com IA</title>
+  <title>LogicData | Desenvolvimento Seguro com IA</title>
   <meta name="description" content="A IA escreve o código. Aprenda a parte que ela não decide: arquitetura, segurança, LGPD e operação, desde o início. Curso em produção, entre na lista de espera.">
   <meta name="theme-color" content="#FFFFFF">
-  <meta property="og:title" content="Logic Data | Desenvolvimento Seguro com IA">
+  <meta property="og:title" content="LogicData | Desenvolvimento Seguro com IA">
   <meta property="og:description" content="Construa com IA. Mas construa certo desde o início: arquitetura, segurança, LGPD e operação.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://logicdata.com.br/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://logicdata.com.br/og-logicdata.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LogicData · Desenvolvimento Seguro com IA">
+<meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* Logic Data · Desenvolvimento Seguro com IA
+    /* LogicData · Desenvolvimento Seguro com IA
        Mesmo sistema visual da landing anterior: grafite + branco + azul petróleo. */
     :root {
       --bg: #FFFFFF; --bg-alt: #F5F6F8;
@@ -60,7 +67,7 @@
     .header-row { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
     .brand:hover { color: var(--ink); }
-    .brand-mark { width: 26px; height: 26px; color: var(--ink); flex: none; }
+    .brand-mark { width: 28px; height: 28px; flex: none; display: block; border-radius: 6px; }
     .brand-name { font-weight: 650; font-size: 18px; letter-spacing: -0.02em; }
     .brand-tag { font-size: 11.5px; color: var(--faint); border-left: 1px solid var(--line-strong); padding-left: 10px; letter-spacing: .02em; }
     .nav { display: flex; align-items: center; gap: 28px; }
@@ -231,9 +238,7 @@
     .site-footer a { color: #D1D5DB; }
     .brand-footer { color: #fff; }
     .brand-footer:hover { color: #fff; }
-    .brand-footer .brand-mark { color: #fff; }
-    .brand-footer .brand-mark path { stroke: #0B111C; }
-    .brand-footer .brand-mark circle { fill: #0B111C; }
+    .brand-footer .brand-mark { box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
     .disclaimer { margin-top: 20px; font-size: 12.5px; color: #6B7280; max-width: 760px; }
 
     @media (max-width: 1024px) {
@@ -282,8 +287,8 @@
 
 <header class="site-header" id="header">
   <div class="wrap header-row">
-    <a href="#topo" class="brand" aria-label="Logic Data, início">
-      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="5" fill="currentColor"/><path d="M8 7v14h12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9" r="2.4" fill="#fff"/></svg>
+    <a href="#topo" class="brand" aria-label="LogicData, início">
+      <img class="brand-mark" src="logicdata-icone-128.png" width="28" height="28" alt="">
       <span class="brand-name">LogicData</span>
       <span class="brand-tag mono">Desenvolvimento seguro com IA</span>
     </a>
@@ -499,7 +504,7 @@
       <div>
         <p class="eyebrow mono">Quem está por trás</p>
         <h2>Dados e auditoria antes da IA</h2>
-        <p>Sou Fernando Laurindo, da Logic Data. Trabalho há mais de 20 anos com dados e participei de projetos de auditoria em que vi, na prática, como sistemas expõem informação de cliente por falhas simples.</p>
+        <p>Sou Fernando Laurindo, da LogicData. Trabalho há mais de 20 anos com dados e participei de projetos de auditoria em que vi, na prática, como sistemas expõem informação de cliente por falhas simples.</p>
         <p>A IA mudou a velocidade de construir, não os erros. Os mesmos padrões de falha aparecem agora em projetos montados numa tarde. Este conteúdo existe para que quem constrói com IA aprenda os princípios antes de aprender com um vazamento.</p>
         <dl class="facts">
           <div><dt>+20 anos</dt><dd>em dados e auditoria</dd></div>
@@ -547,12 +552,12 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-row">
-      <a href="#topo" class="brand brand-footer" aria-label="Logic Data, início">
-        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="5" fill="currentColor"/><path d="M8 7v14h12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9" r="2.4" fill="#fff"/></svg>
+      <a href="#topo" class="brand brand-footer" aria-label="LogicData, início">
+        <img class="brand-mark" src="logicdata-icone-128.png" width="28" height="28" alt="">
         <span class="brand-name">LogicData</span>
       </a>
       <span>Contato: <a href="mailto:projetos@logicdata.com.br">projetos@logicdata.com.br</a></span>
-      <span>© 2026 Logic Data</span>
+      <span>© 2026 LogicData</span>
     </div>
     <p class="disclaimer">Conteúdo educativo. Não constitui parecer jurídico nem auditoria de nenhum projeto específico. Exemplos usam dados fictícios.</p>
   </div>

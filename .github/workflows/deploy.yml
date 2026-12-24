@@ -22,7 +22,11 @@ jobs:
         run: |
           mkdir -p dist
           cp landing-ia.html dist/index.html
-          cp public/favicon.svg dist/favicon.svg
+          cp public/favicon.ico dist/favicon.ico
+          cp public/favicon-32.png dist/favicon-32.png
+          cp public/apple-touch-icon.png dist/apple-touch-icon.png
+          cp public/logicdata-icone-128.png dist/logicdata-icone-128.png
+          cp public/og-logicdata.png dist/og-logicdata.png
           cp public/CNAME dist/CNAME
           touch dist/.nojekyll
           echo "Arquivos publicados:" && ls -la dist
