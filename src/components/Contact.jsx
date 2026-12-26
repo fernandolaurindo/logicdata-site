@@ -125,7 +125,7 @@ export default function Contact() {
           }} className="contact-cta-col">
             {/* Main CTA */}
             <motion.a
-              href="mailto:projetos@logicdata.com.br"
+              href="mailto:comercial@logicdata.com.br"
               whileHover={{ scale: 1.05, y: -3 }}
               whileTap={{ scale: 0.97 }}
               style={{

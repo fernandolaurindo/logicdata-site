@@ -134,7 +134,7 @@ function LogicBiNav() {
         </nav>
 
         <motion.a
-          href="mailto:projetos@logicdata.com.br"
+          href="mailto:comercial@logicdata.com.br"
           whileHover={{ scale: 1.04, y: -1 }}
           whileTap={{ scale: 0.97 }}
           style={{
@@ -211,7 +211,7 @@ export default function LogicBiPage() {
 
             <motion.div variants={item} style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
               <motion.a
-                href="mailto:projetos@logicdata.com.br"
+                href="mailto:comercial@logicdata.com.br"
                 whileHover={{ scale: 1.05, y: -3, boxShadow: '0 16px 48px rgba(0,212,255,0.3)' }}
                 whileTap={{ scale: 0.97 }}
                 style={{
@@ -465,7 +465,7 @@ export default function LogicBiPage() {
                   </ul>
 
                   <motion.a
-                    href="mailto:projetos@logicdata.com.br"
+                    href="mailto:comercial@logicdata.com.br"
                     whileHover={{ scale: 1.03, y: -2 }}
                     whileTap={{ scale: 0.97 }}
                     style={{
@@ -507,7 +507,7 @@ export default function LogicBiPage() {
               Agende uma demonstração gratuita e veja como a sua operação ficaria no painel — com os seus próprios dados.
             </p>
             <motion.a
-              href="mailto:projetos@logicdata.com.br"
+              href="mailto:comercial@logicdata.com.br"
               whileHover={{ scale: 1.05, y: -4, boxShadow: '0 20px 60px rgba(0,212,255,0.3)' }}
               whileTap={{ scale: 0.97 }}
               style={{

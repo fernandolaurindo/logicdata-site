@@ -115,7 +115,7 @@ export default function Header() {
 
           {/* CTA Button desktop */}
           <motion.a
-            href="mailto:projetos@logicdata.com.br"
+            href="mailto:comercial@logicdata.com.br"
             whileHover={{ scale: 1.04, y: -1 }}
             whileTap={{ scale: 0.97 }}
             className="desktop-cta"
@@ -213,7 +213,7 @@ export default function Header() {
                   </motion.a>
                 ))}
                 <motion.a
-                  href="mailto:projetos@logicdata.com.br"
+                  href="mailto:comercial@logicdata.com.br"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.25 }}

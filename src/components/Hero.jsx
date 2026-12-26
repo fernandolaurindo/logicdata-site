@@ -281,7 +281,7 @@ export default function Hero() {
             {/* CTAs */}
             <motion.div variants={itemVariants} style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center', marginBottom: 20 }}>
               <motion.a
-                href="mailto:projetos@logicdata.com.br"
+                href="mailto:comercial@logicdata.com.br"
                 whileHover={{ scale: 1.04, y: -2, boxShadow: '0 12px 40px rgba(0,212,255,0.35)' }}
                 whileTap={{ scale: 0.97 }}
                 style={{
