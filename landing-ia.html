@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LogicData | Desenvolvimento Seguro com IA</title>
-  <meta name="description" content="Trabalhe com IA do jeito certo: arquitetura, segurança, LGPD e operação para lançar projetos que aguentam cliente de verdade. Curso com 40 prompts prontos.">
+  <meta name="description" content="Saia do prompt raso: 40 prompts prontos e a base que a IA não decide por você (dados, acesso, segurança e LGPD), em linguagem simples. Curso online, R$ 49,90.">
   <meta name="theme-color" content="#FFFFFF">
   <meta property="og:title" content="LogicData | Desenvolvimento Seguro com IA">
-  <meta property="og:description" content="Surfe a onda da IA, mas surfe certo: construa projetos que aguentam cliente de verdade.">
+  <meta property="og:description" content="Saia do prompt raso. Entre no negócio de trilhões da IA, do jeito certo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://logicdata.com.br/">
 <meta property="og:image" content="https://logicdata.com.br/og-logicdata.png">
@@ -131,14 +131,7 @@
     .tag-ai { color: var(--faint); background: #fff; border: 1px solid var(--line); }
     .stack-divider { display: flex; align-items: center; gap: 12px; margin: 16px 6px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
     .stack-divider::before, .stack-divider::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
-    .timeline { margin-top: 80px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); }
-    .timeline li { padding: 24px 28px 0 0; }
-    .timeline li + li { padding-left: 28px; border-left: 1px solid var(--line); }
-    .timeline .mono { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
-    .timeline b { display: block; margin: 10px 0 8px; font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
-    .timeline p { font-size: 15px; color: var(--muted); }
-    .timeline .tl-key .mono { color: var(--accent); }
-    .timeline .tl-key b { color: var(--accent); }
+    .hero-stats { grid-column: 1 / -1; margin-top: 16px; }
 
     /* Problema: texto + conversa */
     .proof { display: grid; grid-template-columns: 1.2fr .8fr; gap: 72px; align-items: center; margin-bottom: 96px; }
@@ -194,7 +187,6 @@
     .modules p { font-size: 15px; color: var(--muted); }
     .modules-note { margin-top: 28px; font-size: 15.5px; color: var(--muted); max-width: 820px; }
     .section-top { border-top: 1px solid var(--line); }
-    .caminhos { margin-top: 48px; }
     .caminhos .rule p { margin-bottom: 0; }
     .section-intro strong { color: var(--ink); font-weight: 600; }
     .oferta { margin-top: 56px; display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 36px 40px; }
@@ -260,6 +252,8 @@
     @media (max-width: 1024px) {
       .brand-tag { display: none; }
       .hero-grid, .split, .proof { grid-template-columns: 1fr; gap: 48px; }
+      .hero-stats { order: 2; margin-top: 0; }
+      .hero-grid > .stack { order: 3; }
       .proof .chat { justify-self: center; max-width: 440px; }
       .proof { margin-bottom: 72px; }
       .modules { grid-template-columns: repeat(2, 1fr); }
@@ -274,9 +268,7 @@
       .nav .btn { margin-top: 16px; }
       .brand-tag { display: none; }
       .section { padding: 80px 0; }
-      .stats, .rules, .timeline { grid-template-columns: 1fr; }
-      .timeline li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 20px; }
-      .timeline { margin-top: 56px; }
+      .stats, .rules { grid-template-columns: 1fr; }
       .stats > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
       .about { grid-template-columns: 1fr; gap: 32px; }
       .audit { max-width: 400px; }
@@ -327,14 +319,14 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow mono">Trabalhe com IA, do jeito certo</p>
-        <h1>Construa com IA. Mas construa <span class="hl">certo</span> desde o início.</h1>
-        <p class="lead">A IA virou uma onda de trilhões de dólares, e quem sabe construir com ela está sendo pago por isso. Mas muita gente surfa só a parte mais barata da onda: protótipos que ninguém assina. <strong>Só vira receita o projeto que aguenta cliente de verdade</strong>, com arquitetura, segurança, proteção de dados e operação. É essa parte que a IA não decide por você.</p>
+        <p class="eyebrow mono">Renda extra · trabalho próprio · crescer na empresa</p>
+        <h1>Saia do prompt raso. Entre no negócio de <span class="hl">trilhões</span> da IA.</h1>
+        <p class="lead">Hoje qualquer pessoa cria um app conversando com a IA. Quem fica no prompt raso entrega app de brinquedo. Quem sabe pedir certo e entende o que a IA não decide por você (onde ficam os dados, quem vê o quê, como não deixar porta aberta) <strong>entrega projeto pelo qual alguém paga</strong>. O curso ensina isso em linguagem simples, com 40 prompts prontos.</p>
         <div class="hero-actions">
-          <a href="#curso" class="btn btn-primary">Conhecer o curso</a>
+          <a href="#comprar" class="btn btn-primary">Quero os 40 prompts</a>
           <a href="#oportunidade" class="btn btn-ghost">Ver a oportunidade</a>
         </div>
-        <p class="hero-note">Curso online com 40 prompts prontos. Conceito acima de ferramenta: vale para Lovable, Bolt, n8n, Cursor ou o que vier depois.</p>
+        <p class="hero-note">Curso online · R$&nbsp;49,90 · garantia de 7&nbsp;dias · não precisa saber programar. Vale para Lovable, Bolt, n8n, Cursor ou o que vier depois.</p>
       </div>
 
       <figure class="stack" aria-label="As camadas de um projeto feito com IA: a IA escreve o código; arquitetura, segurança, LGPD e operação continuam sendo decisões suas">
@@ -366,28 +358,10 @@
           <span class="tag">você decide</span>
         </div>
       </figure>
-    </div>
 
-    <div class="wrap">
-      <ol class="timeline" aria-label="Como a construção de software mudou">
-        <li><span class="mono">antes</span><b>Meses e uma equipe</b><p>Para colocar um sistema no ar, era preciso contratar quem programasse.</p></li>
-        <li><span class="mono">hoje</span><b>Um fim de semana e um prompt</b><p>A IA escreve o código e qualquer pessoa com uma boa ideia consegue lançar.</p></li>
-        <li class="tl-key"><span class="mono">o que não mudou</span><b>A responsabilidade é sua</b><p>Por dado vazado e conta de API estourada. A IA não assina o projeto.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- OPORTUNIDADE -->
-  <section class="section section-top" id="oportunidade">
-    <div class="wrap">
-      <div class="section-head section-head-wide">
-        <p class="eyebrow mono">A oportunidade</p>
-        <h2>Surfe a onda da IA. Mas surfe certo.</h2>
-        <p class="section-intro">O mundo está investindo pesado em IA, e as empresas brasileiras estão só começando. Para quem sabe construir com ela, isso abre dois caminhos de receita.</p>
-      </div>
-      <div class="stats">
+      <div class="stats hero-stats">
         <div>
-          <div class="stat-n">US$ 2,7 tri</div>
+          <div class="stat-n">US$&nbsp;2,7 tri</div>
           <p class="stat-l">é quanto o mundo deve gastar com IA em 2026, 49,5% a mais que em 2025. Para 2027, a previsão é crescer mais 36%.</p>
           <p class="stat-src"><a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-16-gartner-forecasts-worldwide-ai-spending-to-grow-49-point-5-percent-in-2026" target="_blank" rel="noopener">Gartner, set/2026</a></p>
         </div>
@@ -402,16 +376,27 @@
           <p class="stat-src"><a href="https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html" target="_blank" rel="noopener">PwC, AI Jobs Barometer 2026</a></p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- OPORTUNIDADE -->
+  <section class="section section-top" id="oportunidade">
+    <div class="wrap">
+      <div class="section-head section-head-wide">
+        <p class="eyebrow mono">A oportunidade</p>
+        <h2>Surfe a onda da IA. Mas surfe certo.</h2>
+        <p class="section-intro">Para quem sai do prompt raso e aprende a construir com IA do jeito certo, esse mercado abre dois caminhos para ganhar dinheiro.</p>
+      </div>
       <div class="rules caminhos">
         <article class="rule">
-          <span class="rule-n mono">Trabalho próprio</span>
-          <h3>Produtos e clientes</h3>
-          <p>Um app, um micro-SaaS, um chatbot de atendimento, uma automação para pequenas empresas. Quem entrega funcionando e sem expor o cliente consegue cobrar mais, fechar manutenção mensal e ser indicado.</p>
+          <span class="rule-n mono">Caminho 1</span>
+          <h3>Renda extra ou trabalho próprio</h3>
+          <p>Um app, um micro-SaaS, um chatbot de atendimento, uma automação para pequenas empresas. Quem entrega funcionando e sem expor o cliente cobra mais, fecha manutenção mensal e é indicado.</p>
         </article>
         <article class="rule">
-          <span class="rule-n mono">Dentro de empresas</span>
-          <h3>Quem leva a IA para dentro</h3>
-          <p>As empresas querem IA, mas não podem abrir brecha. Quem constrói com IA e entende arquitetura, segurança e LGPD sai do “sei usar prompt” para “sei colocar IA em produção”: é a pessoa que o negócio procura e em quem a TI confia.</p>
+          <span class="rule-n mono">Caminho 2</span>
+          <h3>Crescer na empresa</h3>
+          <p>As empresas querem IA, mas não podem abrir brecha. Quem sai do prompt raso e sabe colocar IA em produção com segurança e LGPD é a pessoa que o negócio procura e em quem a TI confia.</p>
         </article>
       </div>
       <p class="callout">O erro é achar que o código pronto é o fim. <strong>A receita só para em pé quando você decide onde mora o dado, quem vê o quê e quem responde se vazar.</strong> É isso que o curso ensina.</p>
@@ -603,7 +588,7 @@
         </details>
         <details>
           <summary>O curso me ajuda a ganhar dinheiro com IA?</summary>
-          <p>Ele ensina a parte que separa um protótipo de um produto pelo qual alguém paga e em que confia: arquitetura, segurança, LGPD e o contrato com o cliente. Serve para quem quer lançar produto próprio, atender clientes ou levar IA para dentro da empresa onde trabalha. Quanto você vai faturar depende do seu projeto e do seu mercado.</p>
+          <p>Ele ensina a parte que separa um protótipo de um produto pelo qual alguém paga e em que confia: arquitetura, segurança, LGPD e o contrato com o cliente. Serve para quem quer renda extra, trabalhar por conta própria ou crescer na empresa onde trabalha. Quanto você vai faturar depende do seu projeto e do seu mercado.</p>
         </details>
         <details>
           <summary>Como é o curso? Tem vídeo?</summary>
@@ -632,10 +617,10 @@
   <!-- CHAMADA FINAL -->
   <section class="final" aria-labelledby="final-titulo">
     <div class="wrap">
-      <h2 id="final-titulo">Lance o próximo projeto sem deixar porta aberta.</h2>
-      <p>40 prompts prontos, 12 capítulos curtos e 58 cartas para lançar projetos que aguentam cliente de verdade. R$&nbsp;49,90 na Hotmart, com garantia de 7&nbsp;dias.</p>
+      <h2 id="final-titulo">Chega de prompt raso.</h2>
+      <p>40 prompts prontos, 12 capítulos curtos e 58 cartas para construir com IA o que alguém paga para usar. R$&nbsp;49,90 na Hotmart, com garantia de 7&nbsp;dias.</p>
       <div class="hero-actions">
-        <a class="btn btn-light" href="https://go.hotmart.com/M109156180P?src=site">Comprar na Hotmart</a>
+        <a class="btn btn-light" href="https://go.hotmart.com/M109156180P?src=site">Quero o curso por R$&nbsp;49,90</a>
         <a class="btn btn-outline-light" href="#curso">Ver o que vem no curso</a>
       </div>
     </div>
