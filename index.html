@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LogicData | Desenvolvimento Seguro com IA</title>
-  <meta name="description" content="A IA escreve o código. Aprenda a parte que ela não decide: arquitetura, segurança, LGPD e operação, desde o início. Curso online com 40 prompts prontos, na Hotmart.">
+  <meta name="description" content="Trabalhe com IA do jeito certo: arquitetura, segurança, LGPD e operação para lançar projetos que aguentam cliente de verdade. Curso com 40 prompts prontos.">
   <meta name="theme-color" content="#FFFFFF">
   <meta property="og:title" content="LogicData | Desenvolvimento Seguro com IA">
-  <meta property="og:description" content="Construa com IA. Mas construa certo desde o início: arquitetura, segurança, LGPD e operação.">
+  <meta property="og:description" content="Surfe a onda da IA, mas surfe certo: construa projetos que aguentam cliente de verdade.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://logicdata.com.br/">
 <meta property="og:image" content="https://logicdata.com.br/og-logicdata.png">
@@ -72,6 +72,7 @@
     .brand-tag { font-size: 11.5px; color: var(--faint); border-left: 1px solid var(--line-strong); padding-left: 10px; letter-spacing: .02em; }
     .nav { display: flex; align-items: center; gap: 28px; }
     .nav a:not(.btn) { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+    .nav a { white-space: nowrap; }
     .nav a:not(.btn):hover { color: var(--ink); }
     .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); background: #fff; border-radius: 8px; cursor: pointer; padding: 0; position: relative; }
     .menu-toggle span { position: absolute; left: 11px; right: 11px; height: 1.6px; background: var(--ink); transition: transform .2s ease, top .2s ease; }
@@ -185,13 +186,16 @@
     .motto span { color: var(--accent); }
 
     /* Curso */
-    .modules { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-strong); }
+    .modules { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line-strong); }
     .modules li { padding: 28px 24px 8px 0; }
     .modules li + li { padding-left: 24px; border-left: 1px solid var(--line); }
-    .modules .mono { font-size: 13px; color: var(--accent); }
+    .modules .mono { display: block; font-size: 13px; line-height: 1.55; color: var(--accent); }
     .modules h3 { font-size: 18.5px; margin: 16px 0 10px; }
     .modules p { font-size: 15px; color: var(--muted); }
     .modules-note { margin-top: 28px; font-size: 15.5px; color: var(--muted); max-width: 820px; }
+    .section-top { border-top: 1px solid var(--line); }
+    .caminhos { margin-top: 48px; }
+    .caminhos .rule p { margin-bottom: 0; }
     .section-intro strong { color: var(--ink); font-weight: 600; }
     .oferta { margin-top: 56px; display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 36px 40px; }
     .oferta h3 { font-size: 22px; }
@@ -254,11 +258,12 @@
     .disclaimer { margin-top: 20px; font-size: 12.5px; color: #6B7280; max-width: 760px; }
 
     @media (max-width: 1024px) {
+      .brand-tag { display: none; }
       .hero-grid, .split, .proof { grid-template-columns: 1fr; gap: 48px; }
       .proof .chat { justify-self: center; max-width: 440px; }
       .proof { margin-bottom: 72px; }
       .modules { grid-template-columns: repeat(2, 1fr); }
-      .modules li:nth-child(3) { padding-left: 0; border-left: 0; }
+      .modules li:nth-child(odd) { padding-left: 0; border-left: 0; }
       .modules li:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 860px) {
@@ -307,8 +312,8 @@
     </a>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#oportunidade">Oportunidade</a>
       <a href="#problema">O problema</a>
-      <a href="#regra">A regra</a>
       <a href="#curso">Curso</a>
       <a href="#faq">FAQ</a>
       <a href="https://go.hotmart.com/M109156180P?src=site" class="btn btn-primary btn-sm">Comprar o curso</a>
@@ -322,12 +327,12 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow mono">Desenvolvimento seguro com IA</p>
+        <p class="eyebrow mono">Trabalhe com IA, do jeito certo</p>
         <h1>Construa com IA. Mas construa <span class="hl">certo</span> desde o início.</h1>
-        <p class="lead">Hoje dá para tirar do papel um SaaS, um chatbot ou um app em um fim de semana, só conversando com a IA. Ela entrega o código. Mas <strong>projeto não é só código</strong>: é arquitetura, segurança, proteção de dados e operação. É essa parte que separa um protótipo de um produto em que o seu cliente pode confiar.</p>
+        <p class="lead">A IA virou uma onda de trilhões de dólares, e quem sabe construir com ela está sendo pago por isso. Mas muita gente surfa só a parte mais barata da onda: protótipos que ninguém assina. <strong>Só vira receita o projeto que aguenta cliente de verdade</strong>, com arquitetura, segurança, proteção de dados e operação. É essa parte que a IA não decide por você.</p>
         <div class="hero-actions">
           <a href="#curso" class="btn btn-primary">Conhecer o curso</a>
-          <a href="#problema" class="btn btn-ghost">Entender o problema</a>
+          <a href="#oportunidade" class="btn btn-ghost">Ver a oportunidade</a>
         </div>
         <p class="hero-note">Curso online com 40 prompts prontos. Conceito acima de ferramenta: vale para Lovable, Bolt, n8n, Cursor ou o que vier depois.</p>
       </div>
@@ -369,6 +374,47 @@
         <li><span class="mono">hoje</span><b>Um fim de semana e um prompt</b><p>A IA escreve o código e qualquer pessoa com uma boa ideia consegue lançar.</p></li>
         <li class="tl-key"><span class="mono">o que não mudou</span><b>A responsabilidade é sua</b><p>Por dado vazado e conta de API estourada. A IA não assina o projeto.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <!-- OPORTUNIDADE -->
+  <section class="section section-top" id="oportunidade">
+    <div class="wrap">
+      <div class="section-head section-head-wide">
+        <p class="eyebrow mono">A oportunidade</p>
+        <h2>Surfe a onda da IA. Mas surfe certo.</h2>
+        <p class="section-intro">O mundo está investindo pesado em IA, e as empresas brasileiras estão só começando. Para quem sabe construir com ela, isso abre dois caminhos de receita.</p>
+      </div>
+      <div class="stats">
+        <div>
+          <div class="stat-n">US$ 2,7 tri</div>
+          <p class="stat-l">é quanto o mundo deve gastar com IA em 2026, 49,5% a mais que em 2025. Para 2027, a previsão é crescer mais 36%.</p>
+          <p class="stat-src"><a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-16-gartner-forecasts-worldwide-ai-spending-to-grow-49-point-5-percent-in-2026" target="_blank" rel="noopener">Gartner, set/2026</a></p>
+        </div>
+        <div>
+          <div class="stat-n">17%</div>
+          <p class="stat-l">das empresas brasileiras com 10 ou mais pessoas usavam IA em 2025, contra 13% em 2024. Nas grandes, já são 50%; nas pequenas, só 15%. Ou seja: a maior parte ainda nem começou.</p>
+          <p class="stat-src"><a href="https://cetic.br/media/analises/TIC-Empresas-2025-lancamento.pdf" target="_blank" rel="noopener">Cetic.br, TIC Empresas 2025</a></p>
+        </div>
+        <div>
+          <div class="stat-n">+62%</div>
+          <p class="stat-l">de salário, em média, nas vagas que pedem habilidades em IA. O levantamento analisou mais de 1 bilhão de anúncios de emprego em 27 países e territórios.</p>
+          <p class="stat-src"><a href="https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html" target="_blank" rel="noopener">PwC, AI Jobs Barometer 2026</a></p>
+        </div>
+      </div>
+      <div class="rules caminhos">
+        <article class="rule">
+          <span class="rule-n mono">Trabalho próprio</span>
+          <h3>Produtos e clientes</h3>
+          <p>Um app, um micro-SaaS, um chatbot de atendimento, uma automação para pequenas empresas. Quem entrega funcionando e sem expor o cliente consegue cobrar mais, fechar manutenção mensal e ser indicado.</p>
+        </article>
+        <article class="rule">
+          <span class="rule-n mono">Dentro de empresas</span>
+          <h3>Quem leva a IA para dentro</h3>
+          <p>As empresas querem IA, mas não podem abrir brecha. Quem constrói com IA e entende arquitetura, segurança e LGPD sai do “sei usar prompt” para “sei colocar IA em produção”: é a pessoa que o negócio procura e em quem a TI confia.</p>
+        </article>
+      </div>
+      <p class="callout">O erro é achar que o código pronto é o fim. <strong>A receita só para em pé quando você decide onde mora o dado, quem vê o quê e quem responde se vazar.</strong> É isso que o curso ensina.</p>
     </div>
   </section>
 
@@ -431,7 +477,7 @@
           <p class="stat-src"><a href="https://www.datacenterdynamics.com/br/not%C3%ADcias/75-das-mpmes-no-brasil-est%C3%A3o-otimistas-sobre-o-impacto-da-ia-seus-neg%C3%B3cios-aponta-estudo-da-microsoft/" target="_blank" rel="noopener">Microsoft/Edelman, via DCD</a></p>
         </div>
       </div>
-      <p class="callout">Embora o volume de multas da LGPD ainda seja pequeno, o risco de vazamento é real, e o custo cai sobre o negócio do cliente: confiança, clientes e reputação. <strong>Ninguém quer ver o próprio negócio com dados vazados e virando notícia.</strong></p>
+      <p class="callout">O que dói primeiro não é a multa da LGPD, que ainda é rara: é o vazamento. No estudo da <a href="https://www.ibm.com/br-pt/reports/data-breach" target="_blank" rel="noopener">IBM</a> de 2026, o custo médio de um vazamento nas empresas brasileiras atingidas foi de R$&nbsp;7,44 milhões. E o custo cai sobre o negócio do cliente: confiança, clientes e reputação. <strong>Ninguém quer ver o próprio negócio com dados vazados e virando notícia.</strong></p>
     </div>
   </section>
 
@@ -483,12 +529,13 @@
         <p class="section-intro">Você acompanha a Loja Exemplo, um chatbot de pedidos feito com IA num fim de semana, com 12 falhas graves (e 3 escondidas) para encontrar e fechar. Depois, faz a mesma ronda no seu projeto.</p>
       </div>
       <ol class="modules">
-        <li><span class="mono">Parte I · capítulos 1 a 3</span><h3>Arquitetura</h3><p>Onde mora cada parte do app, o caminho de cada pedido e o que muda do protótipo ao produto.</p></li>
-        <li><span class="mono">Parte II · capítulos 4 a 9</span><h3>Segurança</h3><p>Quem pode ver o quê, onde ficam as chaves, entradas suspeitas, IA dentro do produto, limites de uso e operação.</p></li>
-        <li><span class="mono">Parte III · capítulo 10</span><h3>LGPD</h3><p>Dados de gente de verdade: o que guardar, por quanto tempo e com que base legal.</p></li>
-        <li><span class="mono">Parte IV · capítulo 11</span><h3>Negócio</h3><p>Quem assina responde: contas, custos, termos dos fornecedores e contrato com o cliente.</p></li>
+        <li><span class="mono">Parte I<br>capítulos 1 a 3</span><h3>Arquitetura</h3><p>Onde mora cada parte do app, o caminho de cada pedido e o que muda do protótipo ao produto.</p></li>
+        <li><span class="mono">Parte II<br>capítulos 4 a 9</span><h3>Segurança</h3><p>Quem vê o quê, onde ficam as chaves, entradas suspeitas, IA no produto, limites de uso e operação.</p></li>
+        <li><span class="mono">Parte III<br>capítulo 10</span><h3>LGPD</h3><p>Dados de gente de verdade: o que guardar, por quanto tempo e com que base legal.</p></li>
+        <li><span class="mono">Parte IV<br>capítulo 11</span><h3>Negócio</h3><p>Quem assina responde: contas, custos, termos dos fornecedores e contrato com o cliente.</p></li>
+        <li><span class="mono">Ronda final<br>capítulo 12</span><h3>No seu projeto</h3><p>A ronda com as 58 cartas, o plano de 30 dias e o relatório de prontidão.</p></li>
       </ol>
-      <p class="modules-note">Antes dos capítulos, 2 casos para resolver e uma autoavaliação que diz por onde começar. No capítulo 12, a ronda final: você confere o seu projeto com as 58 cartas e sai com um plano de 30 dias e um relatório de prontidão.</p>
+      <p class="modules-note">Antes dos capítulos, 2 casos para resolver e uma autoavaliação que diz por onde começar.</p>
       <div class="oferta" id="comprar">
         <div>
           <span class="badge">Disponível na Hotmart</span>
@@ -555,6 +602,10 @@
           <p>Não. O curso é para quem já constrói com IA, ou quer construir, e precisa entender o que acontece por trás: onde o dado fica, quem acessa e o que pode dar errado. Os prompts prontos dizem o que pedir à IA, e cada capítulo mostra o que conferir no resultado.</p>
         </details>
         <details>
+          <summary>O curso me ajuda a ganhar dinheiro com IA?</summary>
+          <p>Ele ensina a parte que separa um protótipo de um produto pelo qual alguém paga e em que confia: arquitetura, segurança, LGPD e o contrato com o cliente. Serve para quem quer lançar produto próprio, atender clientes ou levar IA para dentro da empresa onde trabalha. Quanto você vai faturar depende do seu projeto e do seu mercado.</p>
+        </details>
+        <details>
           <summary>Como é o curso? Tem vídeo?</summary>
           <p>É um curso online em texto, sem horas de vídeo: aulas curtas com desenhos, exercícios e quizzes, e prompts com botão de copiar. Você lê no seu ritmo e marca o que concluiu. Junto vêm o guia completo em PDF, o Baralho de Defesa para imprimir e os prompts num arquivo só.</p>
         </details>
@@ -582,7 +633,7 @@
   <section class="final" aria-labelledby="final-titulo">
     <div class="wrap">
       <h2 id="final-titulo">Lance o próximo projeto sem deixar porta aberta.</h2>
-      <p>40 prompts prontos, 12 capítulos curtos e 58 cartas para conferir o seu projeto. R$&nbsp;49,90 na Hotmart, com garantia de 7&nbsp;dias.</p>
+      <p>40 prompts prontos, 12 capítulos curtos e 58 cartas para lançar projetos que aguentam cliente de verdade. R$&nbsp;49,90 na Hotmart, com garantia de 7&nbsp;dias.</p>
       <div class="hero-actions">
         <a class="btn btn-light" href="https://go.hotmart.com/M109156180P?src=site">Comprar na Hotmart</a>
         <a class="btn btn-outline-light" href="#curso">Ver o que vem no curso</a>
