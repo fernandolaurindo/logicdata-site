@@ -18,12 +18,14 @@
   <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="fontes/Geist-wght.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* LogicData · Desenvolvimento Seguro com IA
        Mesmo sistema visual da landing anterior: grafite + branco + azul petróleo. */
+    /* Geist e Geist Mono (Vercel), servidas pelo próprio site, sem chamar o Google.
+       Licença SIL Open Font License 1.1: fontes/OFL.txt */
+    @font-face { font-family: "Geist"; src: url("fontes/Geist-wght.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Geist Mono"; src: url("fontes/GeistMono-wght.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
     :root {
       --bg: #FFFFFF; --bg-alt: #F5F6F8;
       --line: #E5E7EB; --line-strong: #D1D5DB;
@@ -567,11 +569,11 @@
       <div>
         <p class="eyebrow mono">Quem está por trás</p>
         <h2>Dados e auditoria antes da IA</h2>
-        <p>Sou Fernando Laurindo, da LogicData. Trabalho há mais de 20 anos com dados e tenho MBA em Tecnologia para Negócios: AI, Data Science e Big Data, pela PUC. Participei de projetos de auditoria em que vi, na prática, como sistemas expõem informação de cliente por falhas simples.</p>
+        <p>Sou Fernando Laurindo, da LogicData. Trabalho há mais de 20 anos com dados e tenho MBA em Tecnologia para Negócios: AI, Data Science e Big Data, pela PUCRS. Participei de projetos de auditoria em que vi, na prática, como sistemas expõem informação de cliente por falhas simples.</p>
         <p>A IA mudou a velocidade de construir, não os erros. Os mesmos padrões de falha aparecem agora em projetos montados numa tarde. O curso reúne os fundamentos que todo mundo que constrói com IA deve saber antes de colocar dados de gente de verdade no ar, com os prompts prontos para aplicar cada um.</p>
         <dl class="facts">
           <div><dt>+20 anos</dt><dd>em dados e auditoria</dd></div>
-          <div><dt>MBA</dt><dd>em AI, Data Science e Big Data, pela PUC</dd></div>
+          <div><dt>MBA</dt><dd>em AI, Data Science e Big Data, pela PUCRS</dd></div>
           <div><dt>Conceito</dt><dd>acima de ferramenta</dd></div>
         </dl>
       </div>
@@ -640,6 +642,7 @@
         <span class="brand-name">LogicData</span>
       </a>
       <span>Contato: <a href="mailto:comercial@logicdata.com.br">comercial@logicdata.com.br</a></span>
+      <span><a href="https://www.linkedin.com/company/logicdatabr" target="_blank" rel="noopener">LinkedIn</a></span>
       <span>© 2026 LogicData</span>
     </div>
     <p class="disclaimer">Conteúdo educativo. Não constitui parecer jurídico nem auditoria de nenhum projeto específico. Exemplos usam dados fictícios.</p>
