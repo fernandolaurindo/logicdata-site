@@ -28,6 +28,10 @@ jobs:
           cp public/logicdata-icone-128.png dist/logicdata-icone-128.png
           cp public/og-logicdata.png dist/og-logicdata.png
           cp public/curso-guia-de-campo.webp dist/curso-guia-de-campo.webp
+          mkdir -p dist/fontes
+          cp public/fontes/Geist-wght.woff2 dist/fontes/Geist-wght.woff2
+          cp public/fontes/GeistMono-wght.woff2 dist/fontes/GeistMono-wght.woff2
+          cp public/fontes/OFL.txt dist/fontes/OFL.txt
           cp public/CNAME dist/CNAME
           touch dist/.nojekyll
           echo "Arquivos publicados:" && ls -la dist
